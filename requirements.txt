@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic>=2
+yfinance
+pandas
+numpy
+scikit-learn
+# tests
+pytest
+httpx

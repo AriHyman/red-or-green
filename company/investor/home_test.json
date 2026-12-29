@@ -1,0 +1,84 @@
+{
+ "what": "Share of 20,000 simulated players finishing ahead of the market, 2005 to 2026, half the balance behind each call. Past days, not customers.",
+ "status": "The structure failed its own strict pass marks (roles/REGISTERED.txt, round 10; roles/round10.json says adopt false). The free game uses it as a product choice.",
+ "columns": {
+  "old": "Old game, whole balance in a pool",
+  "tested": "New game, 0.08% a move, dealing costs and 0.50% a year, as registered",
+  "fees_off": "New game, the 0.08% and 0.50% removed",
+  "free": "New game, no moving costs at all, as in the free game. Does not apply to real money"
+ },
+ "source": "old and tested: roles/round10.json. fees_off and free: the lead's diagnosis in office/SHARED.md, 2026-12-29",
+ "quoted": {
+  "random": {
+   "old": {
+    "20": 35,
+    "252": 20
+   },
+   "tested": {
+    "20": 38,
+    "252": 24
+   },
+   "fees_off": {
+    "20": 42,
+    "252": 35
+   },
+   "free": {
+    "20": 44,
+    "252": 41
+   }
+  },
+  "50": {
+   "old": {
+    "20": 36,
+    "252": 17
+   },
+   "tested": {
+    "20": 36,
+    "252": 15
+   },
+   "fees_off": {
+    "20": 44,
+    "252": 30
+   },
+   "free": {
+    "20": 50,
+    "252": 48
+   }
+  },
+  "55": {
+   "old": {
+    "20": 45,
+    "252": 44
+   },
+   "tested": {
+    "20": 48,
+    "252": 48
+   },
+   "fees_off": {
+    "20": 55,
+    "252": 68
+   },
+   "free": {
+    "20": 62,
+    "252": 82
+   }
+  }
+ },
+ "rerun_free": {
+  "random": {
+   "20": 45,
+   "252": 40
+  },
+  "right half the time": {
+   "20": 49,
+   "252": 47
+  },
+  "right 55%": {
+   "20": 61,
+   "252": 83
+  }
+ },
+ "rerun_note": "Second run by the investor materials role with roles/round10.py, its three moving charges set to zero. Loan interest and the strict costs inside the green list stay in.",
+ "green_half_worst_day": -17.94,
+ "green_half_worst_day_note": "2020-03-16: market -10.94, call -7.00"
+}

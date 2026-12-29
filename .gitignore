@@ -1,0 +1,8 @@
+# prices and players stay on your computer
+data.json
+data.tmp
+app/state/
+__pycache__/
+.pytest_cache/
+.venv/
+*.docx

@@ -1,0 +1,483 @@
+{
+ "rules": "Green, Red and Big move, frozen 2026-12-28",
+ "last": "2026-12-24",
+ "vol_from": "2023-04-25",
+ "pools": {
+  "green": {
+   "2005-2014": {
+    "days": 2517,
+    "year": 2.12,
+    "avg_day": 0.0275,
+    "worst_day": -13.36,
+    "deepest_fall": -72.9,
+    "worst20": -32.29,
+    "worst63": -47.06,
+    "worst252": -70.81,
+    "lose20": 44,
+    "lose252": 29,
+    "up_days": 53
+   },
+   "2015-2024": {
+    "days": 2516,
+    "year": 11.97,
+    "avg_day": 0.0595,
+    "worst_day": -13.99,
+    "deepest_fall": -40.11,
+    "worst20": -31.44,
+    "worst63": -28.21,
+    "worst252": -33.13,
+    "lose20": 42,
+    "lose252": 26,
+    "up_days": 53
+   },
+   "2025-2026": {
+    "days": 497,
+    "year": 29.66,
+    "avg_day": 0.1186,
+    "worst_day": -8.28,
+    "deepest_fall": -25.64,
+    "worst20": -14.7,
+    "worst63": -22.0,
+    "worst252": 17.17,
+    "lose20": 35,
+    "lose252": 0,
+    "up_days": 59
+   },
+   "2005-2026": {
+    "days": 5530,
+    "year": 8.8,
+    "avg_day": 0.0502,
+    "worst_day": -13.99,
+    "deepest_fall": -72.9,
+    "worst20": -32.29,
+    "worst63": -47.06,
+    "worst252": -70.81,
+    "lose20": 42,
+    "lose252": 24,
+    "up_days": 53
+   }
+  },
+  "red": {
+   "2005-2014": {
+    "days": 2517,
+    "year": -26.39,
+    "avg_day": -0.0867,
+    "worst_day": -17.96,
+    "deepest_fall": -96.29,
+    "worst20": -45.03,
+    "worst63": -60.62,
+    "worst252": -78.39,
+    "lose20": 66,
+    "lose252": 87,
+    "up_days": 47
+   },
+   "2015-2024": {
+    "days": 2516,
+    "year": -27.94,
+    "avg_day": -0.1041,
+    "worst_day": -18.37,
+    "deepest_fall": -97.45,
+    "worst20": -39.07,
+    "worst63": -60.35,
+    "worst252": -81.81,
+    "lose20": 66,
+    "lose252": 85,
+    "up_days": 47
+   },
+   "2025-2026": {
+    "days": 497,
+    "year": -24.83,
+    "avg_day": -0.0914,
+    "worst_day": -17.83,
+    "deepest_fall": -58.52,
+    "worst20": -22.68,
+    "worst63": -38.71,
+    "worst252": -45.24,
+    "lose20": 62,
+    "lose252": 100,
+    "up_days": 47
+   },
+   "2005-2026": {
+    "days": 5530,
+    "year": -26.96,
+    "avg_day": -0.095,
+    "worst_day": -18.37,
+    "deepest_fall": -99.92,
+    "worst20": -45.03,
+    "worst63": -60.62,
+    "worst252": -81.81,
+    "lose20": 66,
+    "lose252": 86,
+    "up_days": 47
+   }
+  },
+  "vol": {
+   "from 2023-04-25": {
+    "days": 922,
+    "year": -38.71,
+    "avg_day": -0.1847,
+    "worst_day": -9.98,
+    "deepest_fall": -85.28,
+    "worst20": -20.61,
+    "worst63": -32.51,
+    "worst252": -64.63,
+    "lose20": 87,
+    "lose252": 100,
+    "up_days": 27
+   }
+  },
+  "spy": {
+   "2005-2014": {
+    "days": 2517,
+    "year": 7.62,
+    "avg_day": 0.0373,
+    "worst_day": -9.84,
+    "deepest_fall": -55.19,
+    "worst20": -29.41,
+    "worst63": -41.47,
+    "worst252": -47.35,
+    "lose20": 34,
+    "lose252": 20,
+    "up_days": 56
+   },
+   "2015-2024": {
+    "days": 2516,
+    "year": 13.02,
+    "avg_day": 0.0548,
+    "worst_day": -10.94,
+    "deepest_fall": -33.72,
+    "worst20": -30.99,
+    "worst63": -29.77,
+    "worst252": -19.73,
+    "lose20": 31,
+    "lose252": 17,
+    "up_days": 55
+   },
+   "2025-2026": {
+    "days": 497,
+    "year": 13.87,
+    "avg_day": 0.0578,
+    "worst_day": -5.85,
+    "deepest_fall": -18.76,
+    "worst20": -12.0,
+    "worst63": -16.36,
+    "worst252": 2.09,
+    "lose20": 36,
+    "lose252": 0,
+    "up_days": 54
+   },
+   "2005-2026": {
+    "days": 5530,
+    "year": 10.6,
+    "avg_day": 0.0471,
+    "worst_day": -10.94,
+    "deepest_fall": -55.19,
+    "worst20": -30.99,
+    "worst63": -41.47,
+    "worst252": -47.35,
+    "lose20": 33,
+    "lose252": 16,
+    "up_days": 55
+   },
+   "from 2023-04-25": {
+    "days": 922,
+    "year": 18.83,
+    "avg_day": 0.0732,
+    "worst_day": -5.85,
+    "deepest_fall": -18.76,
+    "worst20": -12.0,
+    "worst63": -16.36,
+    "worst252": -3.02,
+    "lose20": 30,
+    "lose252": 0,
+    "up_days": 56
+   }
+  }
+ },
+ "game_costs": {
+  "green": {
+   "2005-2014": {
+    "days": 2517,
+    "year": 4.76,
+    "avg_day": 0.0376,
+    "worst_day": -13.35,
+    "deepest_fall": -72.13,
+    "worst20": -31.97,
+    "worst63": -46.44,
+    "worst252": -69.82,
+    "lose20": 43,
+    "lose252": 24,
+    "up_days": 53
+   },
+   "2015-2024": {
+    "days": 2516,
+    "year": 14.61,
+    "avg_day": 0.0687,
+    "worst_day": -13.98,
+    "deepest_fall": -37.76,
+    "worst20": -31.25,
+    "worst63": -27.86,
+    "worst252": -31.03,
+    "lose20": 41,
+    "lose252": 21,
+    "up_days": 53
+   },
+   "2025-2026": {
+    "days": 497,
+    "year": 32.32,
+    "avg_day": 0.1267,
+    "worst_day": -8.28,
+    "deepest_fall": -25.04,
+    "worst20": -14.51,
+    "worst63": -21.53,
+    "worst252": 19.58,
+    "lose20": 34,
+    "lose252": 0,
+    "up_days": 59
+   },
+   "2005-2026": {
+    "days": 5530,
+    "year": 11.45,
+    "avg_day": 0.0598,
+    "worst_day": -13.98,
+    "deepest_fall": -72.13,
+    "worst20": -31.97,
+    "worst63": -46.44,
+    "worst252": -69.82,
+    "lose20": 41,
+    "lose252": 20,
+    "up_days": 54
+   }
+  },
+  "red": {
+   "2005-2014": {
+    "days": 2517,
+    "year": -22.07,
+    "avg_day": -0.0641,
+    "worst_day": -17.93,
+    "deepest_fall": -95.34,
+    "worst20": -44.75,
+    "worst63": -60.13,
+    "worst252": -77.44,
+    "lose20": 64,
+    "lose252": 83,
+    "up_days": 47
+   },
+   "2015-2024": {
+    "days": 2516,
+    "year": -23.22,
+    "avg_day": -0.079,
+    "worst_day": -18.36,
+    "deepest_fall": -95.39,
+    "worst20": -38.86,
+    "worst63": -59.88,
+    "worst252": -80.96,
+    "lose20": 64,
+    "lose252": 80,
+    "up_days": 47
+   },
+   "2025-2026": {
+    "days": 497,
+    "year": -17.49,
+    "avg_day": -0.0545,
+    "worst_day": -17.79,
+    "deepest_fall": -53.15,
+    "worst20": -21.93,
+    "worst63": -37.09,
+    "worst252": -39.72,
+    "lose20": 57,
+    "lose252": 97,
+    "up_days": 48
+   },
+   "2005-2026": {
+    "days": 5530,
+    "year": -22.2,
+    "avg_day": -0.07,
+    "worst_day": -18.36,
+    "deepest_fall": -99.77,
+    "worst20": -44.75,
+    "worst63": -60.13,
+    "worst252": -80.96,
+    "lose20": 63,
+    "lose252": 82,
+    "up_days": 47
+   }
+  },
+  "vol": {
+   "from 2023-04-25": {
+    "days": 922,
+    "year": -31.24,
+    "avg_day": -0.1392,
+    "worst_day": -9.52,
+    "deepest_fall": -78.31,
+    "worst20": -18.51,
+    "worst63": -29.31,
+    "worst252": -59.68,
+    "lose20": 82,
+    "lose252": 100,
+    "up_days": 28
+   }
+  }
+ },
+ "rechoice": {
+  "green": {
+   "picks": {
+    "2010": "G1",
+    "2011": "G1",
+    "2012": "G1",
+    "2013": "G1",
+    "2014": "G1",
+    "2015": "G1",
+    "2016": "G1",
+    "2017": "G1",
+    "2018": "G3",
+    "2019": "G3",
+    "2020": "G3",
+    "2021": "G1",
+    "2022": "G1",
+    "2023": "G1",
+    "2024": "G1",
+    "2025": "G1",
+    "2026": "G1"
+   },
+   "days": 4271,
+   "year": 17.45,
+   "avg_day": 0.0763,
+   "worst_day": -13.69,
+   "deepest_fall": -42.02,
+   "worst20": -38.83,
+   "worst63": -36.48,
+   "worst252": -31.42,
+   "lose20": 34,
+   "lose252": 15,
+   "up_days": 55
+  },
+  "green_spy": {
+   "days": 4271,
+   "year": 13.81,
+   "avg_day": 0.0572,
+   "worst_day": -10.94,
+   "deepest_fall": -33.72,
+   "worst20": -30.99,
+   "worst63": -29.77,
+   "worst252": -19.73,
+   "lose20": 32,
+   "lose252": 10,
+   "up_days": 55
+  },
+  "red": {
+   "picks": {
+    "2010": "frozen rule",
+    "2011": "frozen rule",
+    "2012": "frozen rule",
+    "2013": "frozen rule",
+    "2014": "frozen rule",
+    "2015": "frozen rule",
+    "2016": "frozen rule",
+    "2017": "frozen rule",
+    "2018": "frozen rule",
+    "2019": "frozen rule",
+    "2020": "frozen rule",
+    "2021": "frozen rule",
+    "2022": "frozen rule",
+    "2023": "frozen rule",
+    "2024": "frozen rule",
+    "2025": "frozen rule",
+    "2026": "frozen rule"
+   },
+   "days": 4271,
+   "year": -27.48,
+   "avg_day": -0.1042,
+   "worst_day": -18.37,
+   "deepest_fall": -99.61,
+   "worst20": -39.07,
+   "worst63": -60.35,
+   "worst252": -81.81,
+   "lose20": 66,
+   "lose252": 89,
+   "up_days": 46
+  },
+  "red_spy": {
+   "days": 4271,
+   "year": 13.81,
+   "avg_day": 0.0572,
+   "worst_day": -10.94,
+   "deepest_fall": -33.72,
+   "worst20": -30.99,
+   "worst63": -29.77,
+   "worst252": -19.73,
+   "lose20": 32,
+   "lose252": 10,
+   "up_days": 55
+  }
+ },
+ "players": {
+  "random, all four": {
+   "typical": 874,
+   "average": 925,
+   "lose": 70,
+   "bad_1_in_20": 539
+  },
+  "random, green or red": {
+   "typical": 864,
+   "average": 898,
+   "lose": 70,
+   "bad_1_in_20": 482
+  },
+  "calls the colour, right 50%": {
+   "typical": 819,
+   "average": 857,
+   "lose": 75,
+   "bad_1_in_20": 447
+  },
+  "calls the colour, right 53%": {
+   "typical": 968,
+   "average": 1036,
+   "lose": 54,
+   "bad_1_in_20": 573
+  },
+  "calls the colour, right 55%": {
+   "typical": 1077,
+   "average": 1182,
+   "lose": 40,
+   "bad_1_in_20": 658
+  },
+  "S&P 500, held": {
+   "typical": 1147,
+   "average": 1124,
+   "lose": 16,
+   "bad_1_in_20": 827
+  }
+ },
+ "calls": {
+  "green": {
+   "right": 1.02,
+   "wrong": -1.12,
+   "worst": -13.99,
+   "worst_date": "2020-03-16"
+  },
+  "red": {
+   "right": 1.48,
+   "wrong": -1.37,
+   "worst": -18.36,
+   "worst_date": "2020-03-24"
+  },
+  "vol": {
+   "right": 1.44,
+   "wrong": -0.61,
+   "worst": -9.98,
+   "worst_date": "2025-04-07"
+  },
+  "market": {
+   "right": 0.74,
+   "wrong": -0.8,
+   "worst": -10.94,
+   "worst_date": "2020-03-16"
+  }
+ },
+ "positive": {
+  "green": true,
+  "red": false,
+  "vol": false
+ }
+}

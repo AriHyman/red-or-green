@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Red or Green</title>
+<style>
+:root{--bg:#E9EDF0;--card:#FAFBFC;--ink:#14202B;--soft:#51606E;--line:#CBD3DA;--empty:#DDE3E8;
+--fg:#0A6B45;--fr:#B5301C;--vo:#4B3F8F;--mi:#3A4C5C;--up:#0A6B45;--down:#B5301C;--you:#1D5FD1;--nocall:#9A5B00;--spy:#B8327F;--btn:#14202B;--btnink:#FAFBFC}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1820;--card:#18232D;--ink:#EAF0F4;--soft:#A0AFBC;--line:#31404D;--empty:#24323E;--up:#6CCB9B;--down:#FF9680;--you:#5B93F0;--nocall:#BE7C1C;--spy:#E0609F;--btn:#EAF0F4;--btnink:#14202B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;padding-top:32px}header,footer{grid-column:1/-1}}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}h1 b:first-child{color:var(--down)}h1 b:last-child{color:var(--up)}
+h2{font-size:16px;margin:0 0 10px;font-weight:650}
+.note{color:var(--soft);font-size:14px;margin:0}
+section{background:var(--card);border-radius:14px;padding:18px}main>section{align-self:start}h2:focus{outline:none}#sub{text-align:right}
+.side{display:grid;gap:20px;align-content:start}
+.money{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+#bal{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.03em}
+#last{min-height:48px;margin:12px 0 16px;font-size:15px}
+.up{color:var(--up)}.down{color:var(--down)}
+.recent{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0 0}
+.recent span{font-size:11px;text-align:center;padding:4px 0;border-radius:5px;background:var(--empty);line-height:1.3}
+.recent i{display:block;font-style:normal;font-size:11px}
+.tanks{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tanks legend{font-weight:650;padding:0;margin-bottom:8px}
+.pool{position:relative;display:block;cursor:pointer;text-align:center;border-radius:14px;padding:6px 4px 8px}
+.pool input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.pool strong{display:block;font-size:15px;line-height:1.2}.pool .p{display:block;font-size:21px;font-weight:700;line-height:1.2}
+.pool small{display:block;font-size:12px;line-height:1.35;color:var(--soft)}.pool small b{color:var(--ink);font-size:14px}
+.tank{position:relative;height:150px;margin:5px 0 6px;border:2px solid var(--line);border-top:0;border-radius:4px 4px 16px 16px;overflow:hidden;background:var(--bg)}
+.water{position:absolute;left:0;right:0;bottom:0;transition:height .6s cubic-bezier(.3,1.3,.5,1)}
+.water::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.35)}
+.water i{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.72)}
+.chip{position:absolute;left:50%;top:-60px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#F4C542;color:#14202B;border:3px dashed #fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:top .45s cubic-bezier(.4,1.5,.6,1);z-index:1}
+.green .water{background:var(--fg)}.red .water{background:var(--fr)}.vol .water{background:var(--vo)}.nocall .water{background:var(--mi)}
+.pool:has(input:checked){background:var(--empty);box-shadow:0 0 0 2.5px var(--ink)}
+.pool:has(input:focus-visible){outline:3px dashed var(--you);outline-offset:3px}
+.chance{display:grid;gap:3px;margin:0 0 14px}.bar{display:flex;gap:2px;height:32px;border-radius:8px;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;color:#fff;white-space:nowrap;min-width:0;overflow:hidden}.bar .q{background:var(--empty);color:var(--ink)}
+.dials{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:0 0 8px}.dials label{display:flex;justify-content:space-between;gap:10px;min-width:150px}
+.dials input{width:100%;height:32px;margin:0;accent-color:var(--btn);cursor:pointer}#risk{font-size:14px;margin:0 0 12px;min-height:42px}#risk b{white-space:nowrap}
+#odds{font-size:14px;margin:14px 0 16px}
+button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:13px 18px;background:var(--btn);color:var(--btnink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+button.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+#lock{width:100%}.row{display:flex;gap:10px;flex-wrap:wrap}
+.days{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.day{display:grid;gap:2px}.day u{height:17px;border-radius:3px;background:var(--empty);text-decoration:none;transition:background .25s}
+.day b .big{font-size:15px}.day b{font-size:9px;text-align:center;line-height:16px;height:16px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--soft);font-weight:500}
+th,td{text-align:right;padding:8px 0;border-top:1px solid var(--line)}thead th{border:0;padding-top:0}th:first-child,td:first-child{text-align:left}
+.mix td,.mix th{padding:7px 0;font-size:14px}.mix th+th,.mix td+td{padding-left:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}tr.me td{font-weight:700}.key{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.chart{position:relative}svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none}
+details{font-size:14px}summary{cursor:pointer;font-weight:650;font-size:15px}details li{margin:6px 0}details ul{padding-left:18px}
+[hidden]{display:none!important}
+@media(max-width:420px){#bal{font-size:34px}main{padding-top:14px;gap:12px}section{padding:14px}#sub{font-size:13px}#last{min-height:66px;margin:8px 0 10px}.tanks{gap:4px}.tank{height:130px}.recent span,.recent i{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gate{max-width:520px!important;grid-template-columns:minmax(0,1fr)!important}.lead{font-size:18px;margin:0 0 18px}
+form{display:grid;gap:8px}form>label{font-weight:650;margin-top:6px}form input:not([type=checkbox]){font:inherit;padding:11px 12px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form input:focus-visible,.link:focus-visible{outline:3px solid var(--you);outline-offset:2px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px}.check input{width:20px;height:20px;margin:0;flex:none}
+.err{color:var(--down);margin:0;font-size:14px}.err:empty{display:none}.link{background:none;color:inherit;padding:0;font-weight:400;text-decoration:underline;border-radius:3px}.wide{width:100%;margin-top:8px}#go{width:100%}#status{margin:8px 0 0}
+.result{border-radius:12px;background:var(--empty);padding:12px 14px;margin:12px 0 16px}.result p{margin:0}.kind{font-weight:650}.kind span:last-child{font-weight:400}.won{font-size:32px;font-weight:700;line-height:1.25}.pr{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px!important}
+.step>*{animation:in .3s ease-out var(--t,0s) both}@keyframes in{from{opacity:0;transform:translateY(6px)}}.glow{animation:glow .8s ease-out}@keyframes glow{30%{color:var(--up)}}@media(prefers-reduced-motion:reduce){.step>*,.glow{animation:none}}
+.result:focus{outline:none}.result h2{margin:0 0 4px}.new .side,.early .adv{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 6px}.quick button{padding:9px 0;min-height:44px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.quick button[aria-pressed=true]{background:var(--empty);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.slip{position:sticky;bottom:0;z-index:3;background:var(--card);border-top:1px solid var(--line);margin:0 -18px;padding:10px 18px calc(12px + env(safe-area-inset-bottom))}#slipT{margin:0 0 6px}
+#risk{display:flex;gap:10px;margin:0 0 10px;min-height:0}#risk:empty{display:none}#risk div{flex:1}#risk dt{font-size:12px;color:var(--soft)}#risk dd{margin:0;font-weight:700;font-size:16px;white-space:nowrap}
+@media(max-width:420px){.slip{margin:0 -14px;padding-left:14px;padding-right:14px}}
+#board td:first-child{overflow-wrap:anywhere}
+.modes{display:flex;gap:6px;flex-wrap:wrap}.modes button{min-height:44px;padding:8px 14px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.modes button[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}#tabs{margin:0 0 10px}#tabs button{padding:6px 10px;font-size:14px}
+.pool .hist{display:block;font-size:12px;line-height:1.25;margin-top:4px}.pool .hist b{display:block;font-size:12px}
+.vs{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:17px}.bill{display:grid;grid-template-columns:repeat(4,auto);gap:4px 12px;margin:8px 0 0}.bill dt{font-size:12px;color:var(--soft)}.bill dd{margin:0;font-weight:650;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.badges:empty{display:none}.badges span{background:var(--empty);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.askrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#clock{font-variant-numeric:tabular-nums}
+.pace{display:flex;gap:10px;align-items:center;font-weight:650}.pace select{font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);min-height:44px}
+#end:focus{outline:none}#play.done>*:not(#result){display:none!important}.lob .side{display:none!important}#gate #try{margin-top:0}
+dialog{max-width:420px;width:calc(100% - 32px);border:0;border-radius:20px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(5,34,42,.6)}
+@media(max-width:420px){.bill{grid-template-columns:repeat(2,auto)}}
+/* Red or Green skin: "Lane four". Append after the page's own CSS. No outside files. See DESIGN.md. */
+:root{color-scheme:light;
+--bg:#B9DEDF;--card:#F8FCFB;--ink:#0A2B33;--soft:#3A575E;--line:#A9C6C8;--empty:#DDEDEC;
+--fg:#0A6B45;--fr:#B8321D;--vo:#2455B5;--mi:#465761;--up:#08613F;--down:#A92A17;
+--you:#0A2B33;--nocall:#0A7391;--spy:#B0307A;--btn:#FFC72E;--btnink:#0A2B33;
+--mine:#FFC72E;--mine2:#C98A00;--ledge:#0A2B33;--focus:#1747B0;--air:#EAF5F4;--grout:rgba(10,43,51,.10);--rim:#5F8D92;
+--sign:"DIN Alternate",Bahnschrift,"Roboto Condensed",sans-serif-condensed,"Avenir Next Condensed","Segoe UI",system-ui,sans-serif;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26'%3E%3Cpath d='M0 5C8 5 8 1 16 1S26 7 34 7 40 5 48 5V26H0Z'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#05222A;--card:#0C333C;--ink:#EDF7F5;--soft:#A9C5C8;--line:#3A6670;--empty:#17454F;
+--fg:#0E7A50;--fr:#C63E28;--vo:#3A6BD0;--mi:#5A6E79;--up:#83DBAA;--down:#FFAE9B;
+--you:#FFC72E;--nocall:#6CCBE6;--spy:#F58FC0;--focus:#FFFFFF;--ledge:#B87C00;--air:#072A33;--grout:rgba(255,255,255,.07);--rim:#5E8A93}}
+
+/* page: flat pool water, one strip of waterline tile across the top */
+body{line-height:1.42;min-height:100vh}
+body::before{content:"";display:block;height:12px;background:
+ repeating-linear-gradient(90deg,transparent 0 10px,var(--bg) 10px 12px),
+ repeating-linear-gradient(90deg,#0A6B7C 0 12px,#12889A 12px 36px,#0B5665 36px 48px,#12889A 48px 60px,#0A6B7C 60px 84px)}
+section{border-radius:20px}
+h1,h2,legend,#bal,.won,.pool strong,.pool .p,.pool small b,button:not(.link),.bar span,#risk dd,#stakeV,#levV,summary,.kind,thead th,.day b{font-family:var(--sign)}
+h2,.tanks legend{font-size:19px;font-weight:700;line-height:1.2}
+.lead{font-size:19px;line-height:1.4}
+
+/* wordmark: two enamel plates, one sinks and one floats */
+header{align-items:center}
+h1{font-size:23px;line-height:1;letter-spacing:0;display:flex;align-items:center;gap:7px;padding:5px 0}
+h1 b:first-child,h1 b:last-child{color:#fff;padding:6px 10px 5px;border-radius:7px}
+h1 b:first-child{background:var(--fr);transform:translateY(4px)}
+h1 b:last-child{background:var(--fg);transform:translateY(-4px)}
+.gate h1{font-size:38px;gap:11px;padding:8px 0}.gate h1 b:first-child,.gate h1 b:last-child{padding:9px 15px 7px;border-radius:10px}
+.gate header{display:grid;gap:12px}
+
+/* balance */
+#bal{font-size:54px;line-height:1.08;letter-spacing:-.01em}
+
+/* chance bars */
+.bar{height:34px;border-radius:9px;gap:3px}.bar span{font-size:15px}
+
+/* tanks */
+.tanks{gap:8px}.tanks legend{margin-bottom:6px}
+.pool{border-radius:16px;padding:8px 5px 9px;transition:background-color .15s}
+.pool strong{font-size:16px}.pool .p{font-size:25px;line-height:1.1}
+.pool small b{font-size:16px}
+.tank{height:172px;margin:6px 0 7px;border:3px solid var(--rim);border-top:0;border-radius:3px 3px 20px 20px;isolation:isolate;overflow:visible;clip-path:inset(-13px 0 0 0 round 0 0 20px 20px);background:
+ linear-gradient(var(--grout) 1px,transparent 1px) left bottom/17px 17px,linear-gradient(90deg,var(--grout) 1px,transparent 1px) left bottom/17px 17px,var(--air)}
+/* painted floor marks: shape says which pool, not only color */
+.tank::after{position:absolute;z-index:3;left:50%;bottom:7px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;font:700 14px/26px var(--sign);text-align:center;pointer-events:none}
+.green .tank::after{box-shadow:0 0 0 4px var(--fg);content:"\25B2";content:"\25B2"/"";color:#0A6B45;line-height:24px}
+.red .tank::after{box-shadow:0 0 0 4px var(--fr);content:"\25BC";content:"\25BC"/"";color:#B8321D;line-height:28px}
+.vol .tank::after{box-shadow:0 0 0 4px var(--vo);content:"\2195";content:"\2195"/"";color:#2455B5;font-size:18px}
+.nocall .tank::after{box-shadow:0 0 0 4px var(--mi);content:"?";content:"?"/"";color:#465761;font-size:18px}
+.water{overflow-x:clip;overflow-y:visible;border-radius:0 0 17px 17px;transition:height .6s cubic-bezier(.3,1.3,.5,1);background-image:
+ linear-gradient(90deg,transparent 5px,rgba(255,255,255,.24) 5px 10px,transparent 10px),
+ linear-gradient(rgba(255,255,255,.10),transparent 30%,rgba(0,0,0,.16)),
+ linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)!important;
+ background-size:auto,auto,17px 17px,17px 17px!important;background-position:0 0,0 0,left bottom,left bottom!important}
+.water::before,.water::after{content:"";position:absolute;left:0;right:auto;width:calc(100% + 144px);height:26px;top:-6px;background:inherit;background-image:none!important;
+ -webkit-mask:var(--wave) 0 0/48px 26px repeat-x;mask:var(--wave) 0 0/48px 26px repeat-x;transform-origin:50% 100%;pointer-events:none}
+.water::before{z-index:2;opacity:.9;animation:swell 4.8s cubic-bezier(.12,.5,.3,1)}
+.water::after{z-index:-1;top:-10px;opacity:.45;-webkit-mask-position:20px 0;mask-position:20px 0;animation:swell2 4.8s cubic-bezier(.12,.5,.3,1)}
+.water[style*="height: 0%"]::before,.water[style*="height: 0%"]::after{opacity:0}
+@keyframes swell{from{transform:translateX(0) scaleY(1.35)}to{transform:translateX(-144px) scaleY(1)}}
+@keyframes swell2{from{transform:translateX(-144px) scaleY(1.35)}to{transform:translateX(0) scaleY(1)}}
+/* same motion, new name: a changed name is what makes it run again */
+@keyframes stir{from{transform:translateX(0) scaleY(1.7)}to{transform:translateX(-144px) scaleY(1)}}
+@keyframes stir2{from{transform:translateX(-144px) scaleY(1.7)}to{transform:translateX(0) scaleY(1)}}
+.pool:has(input:checked) .water::before{animation-name:stir}.pool:has(input:checked) .water::after{animation-name:stir2}
+.water i{z-index:3;width:5px;height:5px;background:rgba(255,255,255,.8)}
+/* the script places dots on a lattice that clumps every 9; this spreads each later group */
+.water i:nth-child(n+10){transform:translate(13px,-6px)}.water i:nth-child(n+19){transform:translate(4px,12px)}
+.water i:nth-child(n+28){transform:translate(17px,8px)}.water i:nth-child(n+37){transform:translate(8px,-9px)}
+.water i:nth-child(n+46){transform:translate(-7px,-4px)}.water i:nth-child(n+55){transform:translate(-5px,16px)}
+
+/* your buoy: yellow always means "you" */
+.chip{width:42px;height:42px;margin:-21px 0 0 -21px;border:0;color:#0A2B33;font:800 12px/1 var(--sign);padding-bottom:6px;
+ background:radial-gradient(circle,#FFC72E 0 15px,transparent 15.5px),repeating-conic-gradient(from 32deg,#fff 0 26deg,#FFC72E 27deg 89deg,#fff 90deg);
+ box-shadow:inset 0 0 0 2px #0A2B33;transition:top .6s cubic-bezier(.3,1.3,.5,1)}
+.chip::before,.chip::after{content:"";position:absolute;opacity:0;pointer-events:none}
+.chip::after{left:-9px;top:26px;width:60px;height:14px;border:2.5px solid #fff;border-radius:50%}
+.chip::before{left:-14px;top:-4px;width:70px;height:36px;background:
+ radial-gradient(circle 3px at 8px 20px,#fff 90%,transparent),radial-gradient(circle 2px at 20px 8px,#fff 90%,transparent),radial-gradient(circle 2px at 50px 7px,#fff 90%,transparent),radial-gradient(circle 3px at 62px 20px,#fff 90%,transparent)}
+.pool:has(input:checked) .chip{animation:bob .9s .24s cubic-bezier(.3,0,.3,1)}
+.pool:has(input:checked) .chip::after{animation:ring .7s .26s ease-out}
+.pool:has(input:checked) .chip::before{animation:drops .5s .26s ease-out}
+@keyframes bob{0%{transform:none}22%{transform:translateY(13px)}48%{transform:translateY(-6px) rotate(-7deg)}72%{transform:translateY(3px) rotate(4deg)}100%{transform:none}}
+@keyframes ring{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes drops{0%{opacity:0;transform:translateY(14px) scale(.4)}25%{opacity:1}60%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(10px) scale(1.1)}}
+/* pressing the main button: one deeper dunk, then the pool wears a tick */
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]) .pool:has(input:checked:enabled) .chip{animation:dunk 1s .05s cubic-bezier(.3,0,.3,1)}
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]) .pool:has(input:checked:enabled) .chip::after{animation:ring2 .8s .12s ease-out}
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]) .pool:has(input:checked:enabled) .chip::before{animation:drops2 .6s .12s ease-out}
+@keyframes dunk{0%{transform:none}20%{transform:translateY(24px)}48%{transform:translateY(-9px) rotate(6deg)}72%{transform:translateY(4px) rotate(-4deg)}100%{transform:none}}
+@keyframes ring2{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2)}}
+@keyframes drops2{0%{opacity:0;transform:translateY(16px) scale(.4)}25%{opacity:1}55%{opacity:1;transform:translateY(-12px) scale(1.15)}100%{opacity:0;transform:translateY(12px) scale(1.25)}}
+
+/* selected pool: a yellow plate with ink text in both themes */
+.pool:has(input:checked),tr.me{--ink:#0A2B33;--soft:#3A4A3A;--up:#07502F;--down:#8E1F0E}
+.pool:has(input:checked){background:var(--mine);color:var(--ink);box-shadow:inset 0 0 0 2.5px #0A2B33;--rim:#0A2B33}
+@media(hover:hover){.pool:hover{background:var(--empty)}.pool:has(input:checked):hover{background:var(--mine)}}
+.pool:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+
+/* settlement: every tank empties, then the next day's money pours in. Same for a gain or a loss. */
+.tank::before{content:"";position:absolute;left:50%;top:0;width:12px;height:100%;margin-left:-6px;border-radius:0 0 6px 6px;opacity:0;transform-origin:50% 0}
+.green .tank::before{background:var(--fg)}.red .tank::before{background:var(--fr)}.vol .tank::before{background:var(--vo)}.nocall .tank::before{background:var(--mi)}
+#app:has(#result.step) .water{animation:refill 1.9s cubic-bezier(.4,0,.3,1) var(--d,0s) backwards}
+#app:has(#result.step) .tank::before{animation:pour 1.9s linear var(--d,0s)}
+.pool.red{--d:.07s}.pool.vol{--d:.14s}.pool.nocall{--d:.21s}
+@keyframes refill{0%{transform:none}24%,46%{transform:translateY(calc(100% + 12px))}86%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes pour{0%,38%{opacity:1;transform:scaleY(0)}48%,78%{opacity:1;transform:scaleY(1)}90%,100%{opacity:0;transform:scaleY(1)}}
+
+/* buttons: solid keys that press down */
+button:not(.link){font-size:17px;font-weight:700;border-radius:12px;min-height:48px;padding:11px 14px 10px;line-height:1.15;box-shadow:inset 0 0 0 2px var(--ledge),0 4px 0 var(--ledge);margin-bottom:4px;touch-action:manipulation}
+button:not(.link):active:enabled{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--ledge),0 1px 0 var(--ledge)}
+button.alt{background:var(--card);box-shadow:inset 0 0 0 2px var(--soft),0 4px 0 var(--soft)}
+button.alt:active:enabled{box-shadow:inset 0 0 0 2px var(--soft),0 1px 0 var(--soft)}
+button:not(.link):disabled{opacity:1;background:var(--empty);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+button:focus-visible,summary:focus-visible,form input:focus-visible,.link:focus-visible,.dials input:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+.result:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.link{min-height:44px;padding:0 4px;text-underline-offset:3px}
+.quick{gap:8px}.quick button:not(.link){min-height:44px;padding:8px 0;background:var(--card);box-shadow:inset 0 0 0 2px var(--soft);margin-bottom:0}
+.quick button:not(.link)[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
+
+/* sliders: a tank lying on its side */
+.dials{gap:0 14px}.dials label b{font-size:18px}.dials input{height:44px}
+@media not (forced-colors:active){
+.dials input{-webkit-appearance:none;appearance:none;background:none;border-radius:14px}
+.dials input::-webkit-slider-runnable-track{height:26px;border-radius:13px;overflow:hidden;background:var(--empty);box-shadow:inset 0 0 0 2px var(--soft)}
+.dials input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--mine);border:3px solid #0A2B33;box-shadow:-513px 0 0 500px #12889A}
+.dials input::-moz-range-track{height:26px;border-radius:13px;background:var(--empty);box-shadow:inset 0 0 0 2px var(--soft)}
+.dials input::-moz-range-progress{height:26px;border-radius:13px;background:#12889A}
+.dials input::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;background:var(--mine);border:3px solid #0A2B33}
+}
+
+/* slip: your lane, behind a lane rope */
+.slip{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 8px;border-top:0;padding-top:20px;border-radius:0 0 20px 20px}
+.slip>*{grid-column:1/-1}
+.slip::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:
+ radial-gradient(ellipse 9px 5px at 10px 5px,var(--mine2) 96%,transparent) 0 0/60px 10px,
+ radial-gradient(ellipse 9px 5px at 30px 5px,#12889A 96%,transparent) 0 0/60px 10px,
+ radial-gradient(ellipse 9px 5px at 50px 5px,#12889A 96%,transparent) 0 0/60px 10px,
+ linear-gradient(var(--soft),var(--soft)) 0 4px/100% 2px no-repeat}
+#slipT{font-size:16px}#risk dd{font-size:20px;line-height:1.2}#risk dt{font-size:13px}
+.slip:not(:has(#reveal[hidden])) #go{grid-column:1}.slip #reveal{grid-column:2;margin-top:0}
+/* once you are in, the reveal is the main button */
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]):has(.pool input:checked:enabled) #reveal{background:var(--btn);color:var(--btnink);box-shadow:inset 0 0 0 2px var(--ledge),0 4px 0 var(--ledge)}
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]):has(.pool input:checked:enabled) #go{color:var(--ink)}
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]):has(.pool input:checked:enabled) #go::before{content:"\2713\00A0";content:"\2713\00A0"/""}
+#app:has(#go:disabled):has(#reveal:enabled):has(#restart[hidden]):has(.pool input:checked:enabled) .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* result: a gain and a loss get the same size, the same time and an arrow */
+.result{border-radius:14px;padding:14px 16px}.kind{font-size:19px;line-height:1.25}.kind::first-letter{text-transform:uppercase}.kind span:last-child{font-family:var(--sign)}
+.won{font-size:40px;line-height:1.15;margin:4px 0!important}
+.won.up::before,.won.down::before{font-size:.62em;margin-right:8px;vertical-align:.14em}
+.won.up::before{content:"\25B2";content:"\25B2"/""}.won.down::before{content:"\25BC";content:"\25BC"/""}
+.pr{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:3px 22px}
+#guide{padding-bottom:4px}#guide .link{padding:0;margin-top:0!important}
+
+/* side panels */
+.recent{gap:4px}.recent span{border-radius:7px;padding:5px 0}
+.days{position:relative;padding-left:20px}
+.days::before{content:"G\A R\A V\A N";content:"G\A R\A V\A N"/"";position:absolute;left:0;top:0;white-space:pre;font:700 13px/19px var(--sign);color:var(--soft)}
+.day u{border-radius:5px}.day b{font-size:11px}
+thead th{font-size:14px}.mix td,.mix th{padding:9px 0;font-size:15px}.mix thead th{padding-top:0;font-size:14px}
+tr.me td{background:var(--mine);color:var(--ink)}tr.me td.up{color:var(--up)}tr.me td.down{color:var(--down)}
+tr.me td:first-child{border-radius:8px 0 0 8px;padding-left:8px}tr.me td:last-child{border-radius:0 8px 8px 0;padding-right:8px}
+.chart polyline{stroke-width:3;stroke-linecap:round}
+summary{font-size:19px;min-height:44px;line-height:44px}details:not([open])>summary{margin:-8px 0}
+form input:not([type=checkbox]){border-width:2px;border-radius:12px;background:var(--air);min-height:48px}.check{min-height:44px;padding:4px 0}.check input{width:24px;height:24px;accent-color:#0A6B7C}
+
+@media(max-width:420px){section{border-radius:18px}h2,.tanks legend{font-size:17px}#bal{font-size:44px}.tanks{gap:5px}.tank{height:140px;margin-top:11px}.chip{width:38px;height:38px;margin:-18px 0 0 -19px}.pool{padding:6px 3px 7px}.pool .p{font-size:23px}
+.recent span,.recent i{font-size:11px}.slip{padding-top:18px}button:not(.link){font-size:16px;padding-left:10px;padding-right:10px}.quick button:not(.link){padding:8px 0}}
+@media(max-width:360px){.recent{gap:2px}.recent span,.recent i{font-size:10px}.pool strong{font-size:14px}.gate h1{font-size:33px}#sub{text-align:left}.pr{column-gap:10px}.pr .dot{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){
+.water,.water::before,.water::after,.bar span,.dot,.day u,.tank::after{forced-color-adjust:none}.bar .q{background:Canvas;color:CanvasText}
+.pool:has(input:checked){outline:4px solid Highlight;outline-offset:-4px}.pool:has(input:focus-visible){outline:4px dashed Highlight;outline-offset:3px}
+.chip{background:Canvas;color:CanvasText;border:2px solid CanvasText}
+button:not(.link){border:2px solid ButtonText}.quick button[aria-pressed=true]{outline:3px solid Highlight}.slip{border-top:2px solid CanvasText}.slip::before{display:none}
+h1 b:first-child,h1 b:last-child{border:1px solid CanvasText}tr.me td{border-block:2px solid Highlight}}
+.hm,.home .nohm{display:none}.home .hm{display:revert}.nomk,.plain .mk{display:none}.plain li.nomk{display:list-item}.plain span.nomk{display:inline}
+.pool .buys{font-size:12px;line-height:1.2;margin:2px 0;color:var(--soft)}.learn{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}#app:not(.touched) .slip{position:static}.pool .buys{min-height:2.4em}</style>
+<meta name="theme-color" content="#B9DEDF" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#05222A" media="(prefers-color-scheme:dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201280%20512%22%20role%3D%22img%22%20aria-label%3D%22Red%20or%20Green%22%3E%0A%20%20%3Ctitle%3ERed%20or%20Green%3C/title%3E%0A%20%20%3C%21--%20App%20icon%3A%20icon.svg%23app%20%28512%20x%20512%29.%20Wordmark%3A%20icon.svg%23wordmark.%20No%20fonts%20used.%20--%3E%0A%20%20%3Cview%20id%3D%22app%22%20viewBox%3D%220%200%20512%20512%22/%3E%0A%20%20%3Cview%20id%3D%22wordmark%22%20viewBox%3D%22548%20140%20720%20224%22/%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23B9DEDF%22/%3E%0A%20%20%20%20%3C%21--%20glass%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%2092H428V364A64%2064%200%200%201%20364%20428H148A64%2064%200%200%201%2084%20364Z%22%20fill%3D%22%23F8FCFB%22/%3E%0A%20%20%20%20%3C%21--%20low%20red%2C%20high%20green%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%20300C124%20300%20124%20276%20164%20276S204%20300%20244%20300V428H148A64%2064%200%200%201%2084%20364Z%22%20fill%3D%22%23B8321D%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M268%20200C308%20200%20308%20176%20348%20176S388%20200%20428%20200V364A64%2064%200%200%201%20364%20428H268Z%22%20fill%3D%22%230A6B45%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M132%20336H196L164%20388Z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M316%20388H380L348%20336Z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3C%21--%20buoy%20--%3E%0A%20%20%20%20%3Cg%20transform%3D%22translate%28256%20196%29%20rotate%28-10%29%22%3E%0A%20%20%20%20%20%20%3Ccircle%20r%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%230A2B33%22%20stroke-width%3D%2264%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20r%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%23FFC72E%22%20stroke-width%3D%2242%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20r%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2242%22%20stroke-dasharray%3D%2224%2070.25%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%2092V364A64%2064%200%200%200%20148%20428H364A64%2064%200%200%200%20428%20364V92M256%20310V428%22%20fill%3D%22none%22%20stroke%3D%22%230A2B33%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Crect%20x%3D%22560%22%20y%3D%22196%22%20width%3D%22222%22%20height%3D%22136%22%20rx%3D%2224%22%20fill%3D%22%23B8321D%22/%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23fff%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M586%20300V228H608A21%2021%200%200%201%20608%20270H586M610%20270L628%20300%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M654%20276H692A19%2023%200%201%200%20687%20293%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M756%20228V300%22/%3E%3Cellipse%20cx%3D%22737%22%20cy%3D%22277%22%20rx%3D%2219%22%20ry%3D%2223%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%230A2B33%22%20transform%3D%22translate%280%20-8%29%22%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22821%22%20cy%3D%22277%22%20rx%3D%2219%22%20ry%3D%2223%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M860%20300V256M860%20272Q864%20254%20880%20255%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Crect%20x%3D%22908%22%20y%3D%22172%22%20width%3D%22348%22%20height%3D%22136%22%20rx%3D%2224%22%20fill%3D%22%230A6B45%22/%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23fff%22%20transform%3D%22translate%284%20-24%29%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M978%20238A25%2036%200%201%200%20980%20284V268H962%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M1008%20300V256M1008%20272Q1012%20254%201028%20255%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M1046%20276H1084A19%2023%200%201%200%201079%20293%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M1112%20276H1150A19%2023%200%201%200%201145%20293%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M1180%20300V256M1180%20274A18%2020%200%200%201%201216%20274V300%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E%0A#app">
+</head>
+<body>
+<main id="gate" class="gate" hidden>
+<header><h1><b>Red</b> or <b>Green</b></h1><p class="note">A daily market guessing game with pretend money.</p></header>
+<section aria-label="Sign in">
+  <p class="lead hm">Your $10,000 is in the stock market. Each day you can make a call on top: up, down, or a big move of 1% or more either way. Call it right and you usually beat the market. Call it wrong and you usually fall behind. The money is pretend. The market is real.</p>
+  <p class="lead nohm">Pick where your money goes for the next market day: up, down, or a big move of 1% or more either way. See what it earned or lost, and try to beat the market. The money is pretend. The market is real.</p>
+  <p id="dare" class="result" hidden><b>A friend challenged you.</b> You get the same hidden days they played. Dates stay secret until the end.</p>
+  <button id="try" type="button" class="wide">Play 5 days now, no account</button>
+  <p class="note" style="margin:8px 0 18px">Real market days from the past, with the dates hidden. It takes about two minutes.</p>
+  <h2 id="authT">Or make an account</h2>
+  <form id="auth">
+    <label for="name">Player name</label><input id="name" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required aria-describedby="nameHint">
+    <p class="note" id="nameHint">3 to 20 letters, numbers or underscores. Other players see it, so do not use your real name.</p>
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" minlength="8" maxlength="200" required>
+    <div id="codeRow" hidden><label for="code">Invite code, from your invitation</label><input id="code" autocomplete="off" maxlength="40"></div>
+    <label class="check" id="adultRow"><input id="adult" type="checkbox"> I am 18 or older, I am not in Washington State, and I understand this is pretend money that can never be cashed out.</label>
+    <p id="authErr" class="err" role="alert"></p>
+    <button id="authGo">Start with $10,000</button>
+    <button id="swap" type="button" class="alt">I already have an account</button>
+  </form>
+</section>
+<footer><p class="note">No real money, no prizes, and not investment advice. We do not ask for your email. We store your player name, a scrambled password, your picks and the days you play.</p></footer>
+</main>
+
+<main id="app" hidden>
+<header><h1><b>Red</b> or <b>Green</b></h1><p class="note"><span id="who"></span> <button id="out" type="button" class="link">Sign out</button></p>
+<nav class="modes" id="modes" aria-label="Game"><button type="button" id="mSeason">Season</button><button type="button" id="mBlitz">Blitz: past days</button></nav></header>
+<section id="lobby" aria-label="Start a Blitz" hidden>
+  <h2>Blitz: 20 hidden days in one sitting</h2>
+  <p>You get a real stretch of the market from the past. It could be a crash, a boom or nothing at all. The dates and the story come out at the end.</p>
+  <label class="pace" for="pace">Pace<select id="pace"><option value="0">My own pace</option><option value="60">60 seconds a day</option><option value="30">30 seconds a day</option></select></label>
+  <p class="note" style="margin:4px 0 12px">With a timer, a day you do not play in time <span class="nohm">is spent in cash</span><span class="hm" id="idle"> has no call: you just match the market</span>.</p>
+  <button id="b20" type="button" class="wide">Play 20 days</button><button id="b5" type="button" class="alt wide">Play a quick 5</button>
+  <button id="bPack" type="button" class="alt wide">Play the 2008 crash pack</button><p class="note" id="packN"></p>
+  <p id="lobbyErr" class="err" role="alert"></p>
+  <div id="mineBox" hidden><h2 style="margin-top:16px">Your finished games</h2><table class="mix"><thead><tr><th scope="col">Stretch</th><th scope="col">You</th><th scope="col">Market</th></tr></thead><tbody id="mine"></tbody></table></div>
+</section>
+<section id="end" aria-label="The reveal" tabindex="-1" hidden></section>
+<section id="play" aria-label="Play">
+  <div class="money"><div><p class="note">Your balance</p><div id="bal"></div></div><p class="note" id="sub"></p></div>
+  <p id="err" class="err" role="alert"></p>
+  <p id="notice" class="result" hidden></p>
+  <div id="result" class="result" hidden tabindex="-1"></div>
+  <div id="review" class="result" hidden></div>
+  <div id="guide" class="result" hidden><p class="hm"><b>All your money is already in the market.</b> Tap a call to add it for one day. Be right and you usually beat the market. Be wrong and you usually fall behind it. Make no call and you match it.</p><p class="nohm">Tap a pool to put money in it for one market day. Then see how you did against the market.</p><button id="all" type="button" class="link" style="margin-top:6px">Show everything</button></div>
+  <p id="wait" class="note"></p>
+  <div class="askrow"><h2 id="ask"></h2><b id="clock" role="timer"></b></div><div class="chance" id="chance"></div>
+  <fieldset class="tanks"><legend><span class="nohm">Where should your money go?</span><span class="hm">What is your call for the day?</span></legend><div id="pools" style="display:contents"></div></fieldset>
+  <p class="note" style="margin:8px 0 12px">The market has gone up on about 55% of days since 2005. That is all the up and down chances say. The big-move chance changes with the market. <span class="nohm">What you leave out of a pool stays in cash.</span><span class="hm">Changing or dropping your call is free.</span></p>
+  <div class="quick" id="quick" role="group" aria-label="Quick amounts"><button type="button" data-f="10">10%</button><button type="button" data-f="25">25%</button><button type="button" data-f="50">50%</button><button type="button" data-f="100">All</button></div>
+  <div class="dials"><label for="stake"><span><span class="nohm">How much</span><span class="hm">Size of your call</span></span><b id="stakeV"></b></label><input id="stake" type="range" min="10" max="100" step="5">
+  <label for="lev" class="adv"><span><span class="nohm">Leverage: borrow to invest more</span><span class="hm">Leverage: a bigger call</span></span><b id="levV"></b></label><input id="lev" class="adv" type="range" min="1" max="3" step="0.5"></div>
+  <div class="slip" id="slip" role="group" aria-label="Your pick">
+    <p id="slipT"></p><dl id="risk"></dl>
+    <button id="go" type="button"></button>
+    <button id="reveal" type="button" class="alt wide" hidden>Show me what happened</button>
+    <button id="restart" type="button" class="alt wide" hidden>Start again with $10,000</button>
+    <p id="status" class="note"></p>
+    <button id="leave" type="button" class="link" style="min-height:44px" hidden><span class="nohm">Take my money out, free</span><span class="hm">Cancel my call, free</span></button>
+  </div>
+  <p id="say" class="sr" aria-live="polite"></p>
+  <p id="odds"></p>
+  <p class="note">The market's last 10 days</p><div class="recent" id="recent"></div>
+</section>
+<div class="side">
+  <section><h2 id="roundT">Your 20 days</h2><div class="days" id="days" role="img"></div><div class="badges" id="badges"></div>
+    <div class="chart" id="chart" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:10px"><button id="share" type="button" class="alt">Copy my result</button><span id="shared" class="note" aria-live="polite" style="align-self:center"></span></div></section>
+  <section id="boardBox"><h2>Leaderboard, this season</h2><div class="modes" id="tabs" role="group" aria-label="Rank by"><button type="button" data-b="skill">Best calls</button><button type="button" data-b="return">Most money</button><button type="button" data-b="steady">Steadiest</button></div><table class="mix"><thead><tr><th scope="col">Player</th><th scope="col" id="h1"></th><th scope="col" id="h2"></th><th scope="col" id="h3"></th></tr></thead><tbody id="board"></tbody></table><p class="note" id="boardN" style="margin-top:8px"></p></section>
+  <section id="oldBox" hidden><h2>Finished seasons</h2><table class="mix"><thead><tr><th scope="col">Season</th><th scope="col">You</th><th scope="col">Market</th></tr></thead><tbody id="old"></tbody></table></section>
+  <section><details><summary>How it works</summary><ul class="hm"><li><b>Your money is always in the market.</b> On a day with no call you match it exactly, up or down.</li>
+<li><b>A call goes on top.</b> You choose how much of your balance stands behind it. If the call is right you usually finish the day ahead of the market. If it is wrong you usually finish behind.</li>
+<li><b>You can beat the market and still lose money.</b> If the market falls 2% and you fall 1%, you did better, but you are down.</li>
+<li>The days come from the real market. In Blitz they are a hidden stretch of the past.</li>
+<li><b>Green</b> adds a momentum strategy, paid for with a loan. Out of 23 sector and industry funds it takes the eight that move the most with the market, then buys the three that have risen the most over six months. The result you see is after the cost of the loan.</li>
+<li><b>Red</b> sells that part of your market holding for the day. When the market falls, that part does not. Above 100% it also gains from the fall.</li>
+<li><b>Big move</b> adds one-day options, which are paid bets on a jump or a drop. They pay when the market moves a lot in either direction. On a quiet day you lose what they cost. Prices follow the real one-day volatility index since April 2023. Before that they are estimated, so older results are less certain.</li>
+<li><b>Changing your call is free here.</b> With real money every change would cost something, and that would make the market harder to beat.</li>
+<li><b>Leverage</b> makes the call bigger, right or wrong. The extra size costs 0.04% of it a day. A call can never cost more than the money behind it, but the market can still fall on top of that.</li>
+<li><b>How hard is it?</b> In our tests, players who were right half the time finished about level: 48% of them were ahead of the market after a year. Nobody has shown that they can be right much more often than that.</li>
+<li><b>A season is 20 market days.</b> Everyone starts it with $10,000, and nobody carries a lead or a loss into the next one. You win a season by finishing above $10,000.</li>
+<li><b>The percentages</b> use only what was known before each day. The chance of a big move really changes from day to day. The color does not: our forecast did no better than the long-run average, so it stays near 55% green.</li>
+<li>If a price turns out to be wrong, we correct every balance and tell you. If the market closes unexpectedly, that day is moved to the next session.</li>
+<li>The strategies were chosen using the same years you play in Blitz, so real results could be worse. Players marked as bots are simulated.</li></ul><ul class="nohm"><li>Pick a pool before each day. You choose how much of your balance goes in with everyone else's. The rest stays in cash. The pool runs its strategy for the day, and you keep your share of what is left.</li>
+<li>The days come from the real market. In Blitz they are a hidden stretch of the past.</li>
+<li><b>Green</b> is a momentum strategy. Out of 23 sector and industry funds it takes the eight that move the most with the market, then buys the three that have risen the most over six months. It never borrows.</li>
+<li><b>Red</b> bets against the three weakest of those eight fast funds and against the whole market, 0.75 times your money each. That is 1.5 times your money in total, so a wrong call costs more than on Green. The result already includes the cost of betting against funds and the dividends that come with it.</li>
+<li><b>Big move</b> buys one-day options, which are paid bets on a jump or a drop, on 2.5 times your money. They pay when the market moves a lot in either direction, and you can only lose what the options cost. Prices follow the real one-day volatility index since April 2023. Before that they are estimated, so older results are less certain.</li>
+<li class="nomk"><b>Market</b> holds the whole US stock market for the day. No guess needed.</li>
+<li><b>Not every pool makes money.</b> Red and Big move are for single days. Someone who stayed in either one every day lost money over the years. No pool is a promise, and you can lose.</li>
+<li><b>There is one fee: 0.05% of the money that moves into a pool.</b> You pay it when you enter, switch or add more. Staying in the same pool is free. Taking money out is free. Cash is free. There is no cut of your profit. Amounts are rounded to the nearest cent.</li>
+<li><b>Leverage</b> multiplies the pool's result, up or down. At 2x, half of the money at work is borrowed. Borrowing costs 0.04% a day of the borrowed part, and the fee counts the whole amount at work. You cannot lose more than you put in, plus the trading fee.</li>
+<li><b>More leverage is not a better bet.</b> In our tests, players who picked at random every day at 3x lost half their money within a year 68% of the time, against 5% at 1x.</li>
+<li><b>A season is 20 market days.</b> Everyone starts it with $10,000, and nobody carries a lead or a loss into the next one. You win a season by finishing above $10,000.</li>
+<li><b>The percentages</b> use only what was known before each day. The chance of a big move really changes from day to day. The color does not: our forecast did no better than the long-run average, so it stays near 55% green.</li>
+<li><b>Small days pay little.</b> On about half of all days the market moves less than 0.5%, so even a perfect call earns little.</li>
+<li><b>Your payout does not depend on the percentage.</b> It is whatever the strategy makes that day.</li>
+<li>If a price turns out to be wrong, we correct every balance and tell you. If the market closes unexpectedly, your money stays in cash for that day.</li>
+<li>The strategies were chosen using the same years you play in Blitz, so real results could be worse.</li>
+<li>Players marked as bots are simulated.</li>
+</ul></details></section>
+  <section id="acct"><details><summary>Your account</summary>
+    <form id="chg"><label for="oldPass">Password now</label><input id="oldPass" type="password" autocomplete="current-password" required><label for="newPass">New password</label><input id="newPass" type="password" autocomplete="new-password" minlength="8" maxlength="200" required><button class="alt">Change my password</button><p id="chgErr" class="err" role="alert"></p><p id="chgOk" class="note" role="status"></p></form>
+    <p class="note">Changing it signs out your other devices.</p><button id="outAll" type="button" class="link">Sign out on every device</button><p>Deleting removes your name, password and place on the leaderboard. It cannot be undone.</p>
+    <form id="del"><label for="delPass">Password</label><input id="delPass" type="password" autocomplete="current-password" required><button class="alt">Delete my account</button><p id="delErr" class="err" role="alert"></p></form>
+    <p class="note" style="margin-top:12px">If play or betting stops being fun, take a break. In the US you can call or text 1-800-GAMBLER at any time, free and private.</p></details></section>
+</div>
+<footer><p class="note">This is a simulation with pretend money. No real trades are made. The money cannot be bought, cashed out or won. Not investment advice.</p></footer>
+</main>
+<dialog id="sure" aria-labelledby="sureT"><h2 id="sureT"></h2><p id="sureP"></p><div class="row"><button id="sureY" type="button">Yes, borrow it</button><button id="sureN" type="button" class="alt">Go back</button></div></dialog>
+<script>
+const K=['green','red','vol','nocall'],LOAN=.0004,NAME={green:'Green',red:'Red',vol:'Big move',nocall:'Market'},CLR={green:'var(--fg)',red:'var(--fr)',vol:'var(--vo)',nocall:'var(--mi)'};
+const BUYS={green:'Buys 3 rising stock groups',red:'Bets that stocks fall',vol:'Gains on a jump or drop',nocall:'Owns the US stock market'},CH={green:'chance of an up day',red:'chance of a down day',vol:'chance of a 1% move',nocall:'chance of an up day'};
+const SAY={green:'buys three stock funds that have risen fast. A fund is a basket of stocks. It swings more than the market',red:'bets that the market and its weakest funds fall, with one and a half times the money',vol:'pays when the market moves 1% or more, either way',nocall:'holds the whole US stock market, with smaller swings than Green'};
+// The fourth pool is the plain market. In the home game it means "no call".
+let HM=false;function homeGame(){HM=true;F0=.5;f=F0;document.documentElement.classList.add('home');Object.assign(BUYS,{green:'Adds 3 rising stock groups',red:'Steps out of the market',vol:'Adds a bet on a jump',nocall:'Just match the market'});Object.assign(SAY,{green:'adds three stock funds that have risen fast, on top of the market you already hold',red:'sells that part of your market holding for the day, so a fall does not touch it',vol:'adds options that pay when the market moves 1% or more, either way',nocall:'makes no bet. You get what the market gets'});NAME.nocall='No call';CH.nocall='same as the market';K.forEach(k=>{$('d_'+k).textContent=BUYS[k];$('h_'+k).textContent=CH[k]});document.querySelector('.pool.nocall strong').textContent=NAME.nocall;LEARN.splice(0,99,...LEARN.filter(t=>!/0\.05%|That is what Red does|^Cash is|random picks turned|switch costs a fee/.test(t)),'You can beat the market on a day you lose money. Falling less than the market still puts you ahead of it.','A coin flip is right half the time. In our tests that was enough to stay about level with the market, not to beat it.')}
+const $=i=>document.getElementById(i),usd=c=>(c<0?'\u2212$':'$')+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const gain=c=>(c>0?'+':'')+usd(c),pc=x=>(x>0?'+':x<0?'\u2212':'')+(Math.abs(x)/1000).toFixed(2)+'%',cls=x=>x>0?'up':x<0?'down':'flat';
+const arrow=m=>m>0?`<span class="up${m>=1000?' big':''}">\u25B2</span>`:m<0?`<span class="down${m<=-1000?' big':''}">\u25BC</span>`:'\u2013';
+const REF=new URLSearchParams(location.search).get('c'),BADGE={cash:'Cash Sniper',crash:'Crash Survivor',streak:'5 days ahead of the market',steady:'Steady season'},START=1000000;
+let F0=.25,me,D,H,sel=null,f=F0,L=1,signup=true,showAll=false,Z=null,blitzing=false,by='skill',tick=0,left=0,lastRun=null,invites=false,setF=false,setL=false,sayT,seen=0,busy=false,first=true;
+async function api(path,body){
+  let r;try{r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw Error('Cannot reach the game. Check your connection and try again.')}
+  const j=await r.json().catch(()=>({}));if(r.status===401&&me){me=null;gate()}
+  if(!r.ok){const t=j.error||'something went wrong, please try again';throw Error(t[0].toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?'':'.'))};return j}
+function gate(){stopClock();Z=null;blitzing=false;$('dare').hidden=!REF;$('try').textContent=REF?'Play my friend\'s days':'Play 5 days now, no account';$('authT').textContent=signup?'Or make an account':'Sign in';$('app').hidden=true;$('gate').hidden=false;$('adultRow').hidden=!signup;$('codeRow').hidden=!(signup&&invites);$('code').required=signup&&invites;$('adult').required=signup;$('pass').autocomplete=signup?'new-password':'current-password';$('nameHint').hidden=!signup;$('authGo').textContent=signup?'Start with $10,000':'Sign in';$('swap').textContent=signup?'I already have an account':'I am new here';$('authErr').textContent=''}
+$('swap').onclick=()=>{signup=!signup;gate()};
+$('auth').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('authErr').textContent='';
+  try{const b={name:$('name').value.trim(),password:$('pass').value};if(signup){b.adult=$('adult').checked;if(invites)b.code=$('code').value.trim();if(REF)b.ref=REF;if(lastRun)b.run=lastRun}me=await api(signup?'signup':'login',b);$('pass').value='';sel=null;f=F0;L=1;first=true;lastRun=null;await refresh()}catch(x){$('authErr').textContent=x.message}busy=false};
+$('out').onclick=async()=>{try{await api('logout',{})}catch(e){}me=null;signup=false;gate()};
+$('outAll').onclick=async()=>{try{await api('logout-all',{});me=null;signup=false;gate()}catch(x){$('chgErr').textContent=x.message}};
+$('chg').onsubmit=async e=>{e.preventDefault();$('chgErr').textContent=$('chgOk').textContent='';try{await api('password',{old:$('oldPass').value,new:$('newPass').value});$('oldPass').value=$('newPass').value='';$('chgOk').textContent='Password changed. Your other devices are signed out.'}catch(x){$('chgErr').textContent=x.message}};
+$('del').onsubmit=async e=>{e.preventDefault();$('delErr').textContent='';try{await api('delete',{password:$('delPass').value});$('delPass').value='';me=null;signup=true;gate();$('authErr').textContent='Your account is deleted.'}catch(x){$('delErr').textContent=x.message}};
+async function refresh(){if(blitzing)return showBlitz();$('modes').hidden=false;[me,D,H,B]=await Promise.all([api('me'),api('day'),api('history'),api('leaderboard?by='+by)]);
+  if(blitzing)return;season();if(D.pick&&(first||!sel)){sel=D.pick.pool;f=D.pick.stake/100;L=D.pick.leverage;setF=setL=true}
+  const fresh=D.last&&D.last.day!==seen&&!first;seen=D.last?D.last.day:0;first=false;$('gate').hidden=true;$('app').hidden=false;draw();if(D.last)result(fresh)}
+let B;
+async function act(fn){if(busy)return;busy=true;$('err').textContent='';document.querySelectorAll('#go,#reveal,#restart,#leave').forEach(b=>b.disabled=true);
+  try{if(await fn()!==false)await refresh()}catch(x){$('err').textContent=x.message}busy=false;if(me)controls()}
+const send=()=>act(async()=>{const b={pool:sel,stake:Math.round(f*100),leverage:L,day:D.day};if(blitzing)Z=await api('blitz/move',{run:Z.run,...b});else await api('pick',b)});
+// borrowing money always takes a second, clear yes
+$('go').onclick=()=>{if(L<2)return send();const b=me.balance*f*(L-1);$('sureT').textContent=`Play at ${L}x?`;$('sureP').textContent=`You put in ${usd(Math.round(me.balance*f))} and borrow ${usd(Math.round(b))} more. Borrowing costs ${usd(Math.round(b*LOAN))} a day, win or lose. Gains and losses are ${L} times as big. You can lose everything you put in, but never more, ${HM?'and the market can fall on top of that':'plus the trading fee'}.`;$('sure').showModal()};
+$('sureN').onclick=()=>$('sure').close();$('sureY').onclick=()=>{$('sure').close();send()};
+const cash=()=>act(async()=>{if(blitzing)Z=await api('blitz/move',{run:Z.run,day:D.day,pool:null});else await api('settle',{})});
+$('reveal').onclick=cash;
+$('leave').onclick=()=>act(async()=>{await api('leave',{day:D.day});sel=null});
+$('restart').onclick=()=>act(()=>api('restart',{}));
+// what a right or wrong call pays on a day like this one, in % at 1x. It grows with the chance of a big move
+function pays(k){const s=D.stats[k];if(D.home)return[s.right,s.wrong];if(k==='nocall'||D.pv===null)return[k==='nocall'?s.up:s.right,k==='nocall'?s.down:s.wrong];const q=D.pv/100+.1;
+  return k==='green'?[2.83*q,-3.07*q]:k==='red'?[4.13*q,-3.73*q]:[D.season==='live'?1.49:1.79,-2.07*q]}
+function added(k){return Math.max(0,f*L-(D.held&&D.held.pool===k?D.held.position:0))}
+// break-even share of right calls: wrong-day loss plus daily costs, over the gap between a right and a wrong day
+const need=(k,y)=>Math.min(100,Math.ceil(100*((-y[1]+(D.home?0:.05))*L+.04*(L-1))/((y[0]-y[1])*L)));
+const spend=()=>me.balance;
+const callName=k=>k==='nocall'?'the market':NAME[k].toLowerCase();
+function tanks(){
+  const m=Object.fromEntries(K.map(k=>[k,{...D.pools[k]}]));
+  if(D.pick){m[D.pick.pool].players--;m[D.pick.pool].money-=Math.round(me.balance*D.pick.stake/100)}
+  if(sel){m[sel].players++;m[sel].money+=Math.round(spend()*f)}
+  const top=Math.max(1,...K.map(k=>m[k].money));
+  K.forEach(k=>{const n=m[k].players,h=n?10+72*Math.max(0,m[k].money)/top:0,w=$('w_'+k),dots=Math.min(60,n-(sel===k?1:0));w.style.height=h+'%';
+    if(w.dataset.n!=dots){w.dataset.n=dots;w.innerHTML=Array.from({length:Math.max(0,dots)},(_,j)=>`<i style="left:${6+(j*37)%84}%;top:${10+(j*53)%80}%"></i>`).join('')}
+    $('c_'+k).style.top=sel===k?`calc(${100-h}% - 14px)`:'-60px';$('m_'+k).textContent='$'+Math.round(Math.max(0,m[k].money)/100).toLocaleString('en-US');$('n_'+k).textContent=n+(n===1?' player':' players')})}
+// half of a test group can get a screen where nothing is chosen for them: pool, amount and leverage all have to be set
+const open=()=>!!me&&me.flow==='open';
+function controls(){
+  tanks();const b=spend();$('stake').value=100*f;$('lev').value=L;$('stakeV').textContent=usd(Math.round(b*f));$('levV').textContent=L+'x';
+  $('stake').setAttribute('aria-valuetext',Math.round(100*f)+'% of your balance');$('lev').setAttribute('aria-valuetext',L+' times');
+  document.querySelectorAll('.pool input').forEach(e=>{e.checked=e.value===sel;e.disabled=D.locked});$('stake').disabled=$('lev').disabled=D.locked;
+  const p=D.pick,same=p&&p.pool===sel&&p.stake===Math.round(100*f)&&p.leverage===L,g=$('go');
+  const todo=!open()||blitzing?'':!setF?'Set how much':!setL?'Set your leverage':'';g.disabled=busy||!sel||!!todo||D.locked||same||me.can_restart||!!D.paused;g.textContent=!sel?'Choose a pool':todo?todo:same?'You are in '+NAME[sel].toLowerCase():blitzing?'Put it in '+NAME[sel].toLowerCase()+' and see the day':p?'Change my pick to '+NAME[sel].toLowerCase():D.held&&D.held.pool===sel?'Keep my money in '+NAME[sel].toLowerCase():'Put my money in '+NAME[sel].toLowerCase();
+  if(D.home&&!todo&&sel)g.textContent=same?sel==='nocall'?'No call: you match the market':'Your call is '+callName(sel):blitzing?sel==='nocall'?'No call, see the day':'Call '+callName(sel)+' and see the day':(p?'Change to ':D.held&&D.held.pool===sel?'Keep calling ':'Call ')+(sel==='nocall'?'nothing today':callName(sel));if(D.home&&!sel)g.textContent='Choose your call';
+  $('leave').hidden=!p||D.locked;$('leave').disabled=busy;$('reveal').hidden=!D.solo&&!blitzing;$('reveal').disabled=busy;$('reveal').textContent=p?'Show me what happened':D.home?'Make no call today':'Stay in cash today';$('restart').hidden=!me.can_restart;$('restart').disabled=busy;
+  $('status').textContent=blitzing?'':D.paused?D.home?'Calls are paused for now. Your money stays in the market.':'Picks are paused for now. Your money is safe in cash.':D.over?'Thanks for playing. A new season will start here.':D.locked?'Picks are closed for this day. The result comes after the market closes.':D.season==='live'?`Picks close ${new Date(D.lock).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. You can change yours until then.`:p&&D.home?`All ${usd(b)} is in the market${p.pool==='nocall'?'':`, with a ${NAME[p.pool]} call on ${usd(Math.round(b*p.stake/100*p.leverage))}`}. You can change this until the day is revealed.`:p?`${usd(Math.round(b*p.stake/100))} invested in ${NAME[p.pool]}, ${usd(b-Math.round(b*p.stake/100))} in cash. You can change this until the day is revealed.`:'';
+  document.querySelectorAll('#quick button').forEach(q=>{q.setAttribute('aria-pressed',+q.dataset.f===Math.round(100*f));q.disabled=D.locked});
+  if(!sel){$('slipT').innerHTML=D.home?'<b>Tap a call</b> to see what it could add or cost.':'<b>Pick a pool</b> to see what you could win or lose.';$('risk').innerHTML='';$('odds').textContent='';return}
+  const s=D.stats[sel],m=sel==='nocall',tc=D.home?0:.0005*added(sel),y=pays(sel),x=v=>Math.round(b*(f*Math.max(-1,L*v/100-LOAN*(L-1))-tc)),c=b*f*LOAN*(L-1),fee=Math.round(b*tc);
+  if(D.home)return homeSlip(s,m,y,x,b,c);
+  $('slipT').innerHTML=`<span class="dot" style="background:${CLR[sel]}"></span><b>${NAME[sel]}</b>, ${usd(Math.round(b*f))}${L>1?` at ${L}x`:''}. <span class="note">Trading fee ${usd(fee)}${fee?'':', you are already in'}${c?`, borrowing ${usd(Math.round(c))} a day`:''}.</span>`;
+  const R=[[m?'Winning day':'If right',x(y[0])],[m?'Losing day':'If wrong',x(y[1])],['Worst day',x(s.worst)]];
+  $('risk').innerHTML=R.map(([n,v])=>`<div><dt>${n}</dt><dd class="${cls(v)}">${gain(v)}</dd></div>`).join('');
+  clearTimeout(sayT);sayT=setTimeout(()=>{const t=`${NAME[sel]}, ${usd(Math.round(b*f))} at ${L} times. `+R.map(([n,v])=>`${n} about ${gain(v)}`).join(', ');if($('say').textContent!==t)$('say').textContent=t},500);
+  $('odds').innerHTML=`<b>${NAME[sel]} ${SAY[sel]}.</b> The amounts above are estimates for a day like this one, costs included. Real days vary a lot. `+`<b>${heldText(sel)}</b> `+(m?`It made money on ${s.gain}% of all days.`:`On ${sel==='vol'?'big-move':sel} days it made money ${s.job}% of the time. ${L>1?`At ${L}x you`:'You'} need to be right about ${need(sel,y)}% of the time to break even, after costs.`)}
+function homeSlip(s,m,y,x,b,c){
+  if(m){$('slipT').innerHTML='<b>No call.</b> <span class="note">All of your money follows the market today.</span>';$('risk').innerHTML='';$('odds').innerHTML='<b>No call is a real choice.</b> Over the years, holding the market has been hard to beat.';return}
+  $('slipT').innerHTML=`<span class="dot" style="background:${CLR[sel]}"></span><b>${NAME[sel]}</b> on ${usd(Math.round(b*f*L))}. <span class="note">Compared with just holding the market${c?`. Extra size costs ${usd(Math.round(c))} a day`:''}:</span>`;
+  const R=[['If right',x(y[0])],['If wrong',x(y[1])],['Worst day',x(s.worst)]];$('risk').innerHTML=R.map(([n,v])=>`<div><dt>${n}</dt><dd class="${cls(v)}">${gain(v)}</dd></div>`).join('');
+  clearTimeout(sayT);sayT=setTimeout(()=>{const t=`${NAME[sel]} call. Compared with the market: `+R.map(([n,v])=>`${n} about ${gain(v)}`).join(', ');if($('say').textContent!==t)$('say').textContent=t},500);
+  $('odds').innerHTML=`<b>${NAME[sel]} ${SAY[sel]}.</b> The amounts are averages from past days and come on top of whatever the market does. Real days vary a lot. On ${sel==='vol'?'big-move':sel} days this call beat the market ${s.job}% of the time. You need to be right about <b>${need(sel,y)}%</b> of the time to finish level with the market.${s.held<0?` <b>Calling it every day would have left you about ${Math.abs(s.held).toFixed(0)}% a year behind.</b>`:''}`}
+function heldText(k){const h=D.stats[k].held;return h==null?'':`Someone who stayed in this pool every day ${h<0?'lost':'made'} about ${Math.abs(h).toFixed(0)}% a year in our tests${h<0?', so it is for single days':''}.`}
+const right=d=>d.pool==='nocall'?null:d.pool==='green'?d.spy>0:d.pool==='red'?d.spy<0:Math.abs(d.spy)>=1000;
+const LEARN=["Most days are small. On about half of all days the market moves less than 0.5%.", "Up days are a little more common than down days, about 55 in 100. That is not enough to know tomorrow.", "A 10% loss needs an 11% gain to get back to where you were.", "Fees add up. Moving all your money every day at 0.05% costs about 12% of it in a year.", "Betting that a price will fall is called shorting. That is what Red does.", "A fund holds many stocks at once, so one bad company hurts less.", "An option is a paid bet with a deadline. If little happens, you lose what it cost. Big move buys them.", "Leverage means investing borrowed money. At 2x, a 3% fall costs you 6%, plus the cost of borrowing.", "Cash is a real choice. Here it earns nothing and loses nothing.", "In our tests, a typical year of random picks turned $1,000 into about $874. Holding the market made it about $1,147.", "Being right five times in a row happens by luck about 1 time in 32, if each call is a coin flip.", "Size matters more than one good call. With 25% in a pool that falls 4%, your balance falls 1%.", "Gain 10%, then lose 10%, and you are down 1%. Big swings cost you even when they look even.", "A dividend is part of a company's profit, paid to the people who own its stock.", "Volatility means how much prices swing, in either direction. It does not tell you which way.", "Past results do not promise future ones. Our strategies were chosen using some of the same years you play.", "Staying in the same pool is free. Every switch costs a fee, so a switch should have a reason.", "If most of your result comes from one lucky day, it says little about the next one.", "Doing nothing is hard to beat. Many people who invest for the long run just hold the whole market.", "Twenty days is short. Beating the market for a month can be luck. Doing it for years is much harder."];
+const WHY={green:'The market rose, but the three groups Green holds did not rise enough to cover the fee.',red:'The market fell, but the weak groups Red bets against did not fall enough to cover its costs.',vol:'The move was big, but not big enough to cover what the options cost.'},LUCK={green:'The market did not rise, but the three groups Green holds did.',red:'The market did not fall, but the weak groups Red bets against did.',vol:'The move was under 1%, but it still covered what the options cost.'};
+let shown;
+// home season: the headline is the gap to the market, and the bill always shows whether money was made or lost
+function homeResult(r,m,up){
+  const mk=m?Math.round(m.before*r.spy/1e5):0,call=up-mk,none=!m||m.pool==='nocall',ok=none?null:right({pool:m.pool,spy:r.spy}),line=(n,v)=>`<div><dt>${n}</dt><dd class="${cls(v)}">${gain(v)}</dd></div>`;
+  const why=none?'No call, so you matched the market.':(ok?call>0?'Right call.':'Right call, but it still fell behind the market. The move was too small, or these funds did not follow it.':call>0?'Wrong call, but it still came out ahead.':'Wrong call.')+` ${NAME[m.pool]} on ${m.stake}% of your money${m.leverage>1?` at ${m.leverage}x`:''}.`;
+  const head=none?`<p class="won ${cls(up)}" id="won" style="--t:1.5s">${gain(up)}</p>`:`<p class="won ${cls(call)}" id="won" style="--t:1.5s">${gain(call)}</p><p class="vs" style="--t:1.5s"><b>${call>0?'You beat the market':call<0?'You fell behind the market':'Level with the market'}${call>0&&up<0?', but you still lost money today':''}</b></p>`;
+  return{why,big:none?up:call,html:`<p style="--t:.9s">${why}</p>${head}`+(m&&!none?`<dl class="bill" style="--t:1.7s">${line('The market',mk)}${line('Your call',call+m.borrow_cost)}${m.borrow_cost?line('Extra size',-m.borrow_cost):''}${line('Your day',up)}</dl>`:'')}}
+function result(fresh){
+  if(fresh)$('app').classList.remove('touched');
+  if(!fresh&&shown===D.last.day)return;shown=D.last.day;
+  const r=D.last,m=r.me,box=$('result'),up=m?m.after-m.before:0,ok=m?right({pool:m.pool,spy:r.spy}):null,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;box.hidden=false;box.classList.remove('step');
+  const why=!m?'':ok===null?'The market '+(up>=0?'made money.':'lost money.'):ok?(up>=0?'Right call.':'Right call, but you still lost money. '+WHY[m.pool]):(up>0?'Wrong call, but you still made money. '+LUCK[m.pool]:'Wrong call.');
+  const mine=m&&m.before?100000*(m.after/m.before-1):0,vs=mine-r.spy,line=(n,v)=>`<div><dt>${n}</dt><dd>${gain(v)}</dd></div>`;
+  const hr=D.home?homeResult(r,m,up):null;
+  box.innerHTML=`<p class="kind" style="--t:.3s">${r.spy>0?'green':r.spy<0?'red':'flat'} day${Math.abs(r.spy)>=1000?', big move':''} ${arrow(r.spy)} <span>The market moved ${pc(r.spy)}</span></p>`+(hr?hr.html:m?`<p style="--t:.9s">${why} ${NAME[m.pool]} pool ${pc(r.pools[m.pool])}, with ${m.stake}% of your money${m.leverage>1?` at ${m.leverage}x`:''}.</p><p class="won ${cls(up)}" id="won" style="--t:1.5s">${gain(up)}</p><p class="vs" style="--t:1.5s"><b>${pc(vs)} vs the market</b></p><dl class="bill" style="--t:1.7s">${line('Pool result',up+m.trade_cost+m.borrow_cost)}${line('Trading fee',-m.trade_cost)}${m.borrow_cost?line('Borrowing',-m.borrow_cost):''}${line('Your day',up)}</dl>`:`<p style="--t:.9s"><b>You stayed in cash: ${pc(-r.spy)} vs the market.</b></p>`)+`${hr?'<p class="note" style="--t:1.7s;margin-top:8px!important">Each full-size call against the market:</p>':''}<p class="note pr" style="--t:1.7s">${(hr?K.slice(0,3):K).map(k=>`<span><span class="dot" style="background:${CLR[k]}"></span>${NAME[k]} ${pc(r.pools[k])}</span>`).join('')}</p><p class="learn pr0" style="--t:1.9s"><b>Worth knowing:</b> ${LEARN[(r.day-1)%LEARN.length]}</p>`;
+  if(!fresh)return;$('say').textContent='';box.setAttribute('aria-label','Result: '+(hr?`${hr.why} ${hr.big===up?'':gain(hr.big)+' against the market. '}Your day: ${gain(up)}`:m?`${why} ${gain(up)}`:'you sat this one out'));box.focus({preventScroll:true});box.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+  if(calm)return;box.classList.add('step');
+  if($('won')){const up=hr?hr.big:m.after-m.before,e=$('won'),t0=performance.now()+1500;e.textContent=gain(0);(function go(t){const q=Math.max(0,Math.min(1,(t-t0)/500));if(!e.isConnected)return;e.textContent=gain(Math.round(up*(1-(1-q)**3)));if(q<1)requestAnimationFrame(go);else if(m&&m.after>m.before){$('bal').classList.remove('glow');void $('bal').offsetWidth;$('bal').classList.add('glow')}})(performance.now())}}
+// new players see less at first: the side panels open after day 1, leverage after 3 picks
+function level(){if(open()&&!blitzing)showAll=true;if(blitzing){$('app').classList.remove('new','early');$('guide').hidden=true;return}const n=H.round.days.filter(d=>d.pool).length+(H.rounds.length?20:0),a=$('app');a.classList.toggle('new',!showAll&&n<1);a.classList.toggle('early',!showAll&&n<3&&L===1);$('guide').hidden=showAll||n>0}
+function review(){
+  const q=D.n===1&&H.rounds.length?H.rounds.at(-1):null,box=$('review');box.hidden=!q;if(!q)return;const g=(a,b)=>(b>=a?'+':'\u2212')+Math.abs(100*(b/a-1)).toFixed(1)+'%';
+  box.innerHTML=`<h2>${q.end>q.start?'You won season '+q.round:'You finished season '+q.round+' behind'}</h2><p>You ${g(q.start,q.end)}, the market ${g(q.start,q.spy)}.</p>`+(q.calls!==undefined?`<p>${q.right} of ${q.calls} calls right. Costs: ${usd(q.costs)}.</p>`:'')+'<p class="note">Everyone starts the new season level, with $10,000. There is no rush.</p>'}
+function draw(){
+  if(!sel)$('app').classList.remove('touched');
+  modes();level();$('roundT').textContent=`Your ${D.length} days`;review();$('notice').hidden=!D.notice;$('notice').textContent=D.notice||'';
+  $('who').textContent=me.name;$('bal').textContent=usd(me.balance);$('sub').innerHTML=`${me.calls?`${me.right} of ${me.calls} calls right`:'No calls yet'}<br>${me.rounds?`${me.won} of ${me.rounds} seasons won`:D.home?(d=>d?`${gain(d)} vs the market this season`:'Level with the market')(H.round.me.at(-1)-H.round.spy.at(-1)):`${usd(me.fees+me.borrowed)} in costs so far`}`;
+  $('ask').textContent=D.over?'This season is over':D.lock?`Day ${D.n} of ${D.length}: ${new Date(D.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}`:`Day ${D.n} of ${D.length}: what the next day could be`;$('wait').innerHTML=(D.waiting||[]).filter(w=>w.pick).map(w=>`<span class="dot" style="background:${CLR[w.pick.pool]}"></span>Day ${w.day}: ${NAME[w.pick.pool]}, ${w.pick.stake}%${w.pick.leverage>1?` at ${w.pick.leverage}x`:''}. Locked, waiting for the close.`).join('<br>');const g=D.pg,v=D.pv;
+  if(g===null)$('chance').innerHTML=D.over?'':'<p class="note">No forecast for this day yet.</p>';else $('chance').innerHTML=`<div class="bar"><span style="flex:0 0 ${g}%;background:var(--fg)">Green ${g}%</span><span style="flex:1;background:var(--fr)">Red ${100-g}%</span></div><div class="bar"><span style="flex:0 0 ${Math.max(v,1)}%;background:var(--vo)">${v>75?`Big move ${v}%, quiet ${100-v}%`:v>=30?`Big move ${v}%`:''}</span><span class="q" style="flex:1">${v>75?'':v>=30?`Quiet ${100-v}%`:`Big move ${v}%, quiet ${100-v}%`}</span></div>`;
+  const ch={green:g,red:g===null?null:100-g,vol:v,nocall:D.stats.nocall.gain};K.forEach(k=>$('p_'+k).textContent=D.home&&k==='nocall'?'=':ch[k]===null?'\u2013':ch[k]+'%');K.forEach(k=>{const s=D.stats[k];if(D.home){$('s_'+k).innerHTML=k==='nocall'?'<span>Never ahead, never behind</span>':`<span>Right <b class="up">${sg(s.right,1,'%')}</b> Wrong <b class="down">${sg(s.wrong,1,'%')}</b> against the market</span>`;return}$('s_'+k).innerHTML=`${s.held<0?`<b>Stay in every day: lost about ${Math.abs(s.held).toFixed(0)}% a year</b>`:''}<span>Worst single day: \u2212${Math.abs(s.worst).toFixed(0)}%</span>`});
+  $('recent').innerHTML=D.last10.map(m=>`<span>${arrow(m)}<i>${(Math.abs(m)/1000).toFixed(1)}%</i></span>`).join('');controls();
+  $('badges').innerHTML=(H.badges||[]).map(b=>`<span>${BADGE[b.id]}${b.count>1?' x'+b.count:''}</span>`).join('')+(H.streak>1?`<span>${H.streak} days in a row ahead of the market</span>`:'');
+  const R=H.round,d=R.days;let h='';for(let i=0;i<D.length;i++)h+=`<div class="day">${K.map(k=>`<u${d[i]&&d[i].pool===k?` style="background:${CLR[k]}"`:''}></u>`).join('')}<b>${d[i]?arrow(d[i].spy):''}</b></div>`;
+  $('days').innerHTML=h;$('days').setAttribute('aria-label',d.length?d.map((x,i)=>`Day ${i+1}: ${x.pool?NAME[x.pool]:'no pick'}, market ${pc(x.spy)}`).join('. '):'No days played yet');
+  if(!blitzing)board();
+  $('oldBox').hidden=!H.rounds.length;const w=(a,b)=>`<td class="${cls(b-a)}">${b>=a?'+':'\u2212'}${Math.abs(100*(b/a-1)).toFixed(1)}%</td>`;$('old').innerHTML=H.rounds.slice().reverse().map(r=>`<tr><td>${r.round}</td>${w(r.start,r.end)}${w(r.start,r.spy)}</tr>`).join('');
+  $('share').disabled=!shareRound();chart()}
+const sg=(x,n,u='')=>x==null?'\u2013':(x>0?'+':x<0?'\u2212':'')+Math.abs(x).toFixed(n)+u;
+function board(){
+  const mk=B.rows.find(r=>r.kind==='spy').round_return,T={skill:[['Right','Score','Return'],r=>[r.calls?`${r.right} of ${r.calls}`:'\u2013',sg(r.score,2),sg(100*r.round_return,1,'%')],'A right call earns 1 minus its chance, a wrong call loses its chance. Leverage and size do not count, so this is the board we trust most.'],
+    return:[['Return','vs market','Biggest drop'],r=>[sg(100*r.round_return,1,'%'),r.kind==='spy'?'\u2013':sg(100*(r.round_return-mk),1,'%'),(100*r.drop).toFixed(1)+'%'],'Big bets reach the top here by luck. Look at the biggest drop too.'],
+    steady:[['Steadiness','Return','Biggest drop'],r=>[sg(r.steady,2),sg(100*r.round_return,1,'%'),(100*r.drop).toFixed(1)+'%'],'Average day divided by its usual swing. You are ranked after 5 days in a pool.']}[by];
+  ['h1','h2','h3'].forEach((h,i)=>$(h).textContent=T[0][i]);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===by));
+  $('board').innerHTML='';B.rows.forEach(r=>{const tr=document.createElement('tr');if(r.me)tr.className='me';[(r.rank?r.rank+'. ':'')+r.name+(r.me?' (you)':r.kind==='bot'?' (bot)':''),...T[1](r)].forEach(x=>{const e=document.createElement('td');e.textContent=x;tr.append(e)});$('board').append(tr)});
+  $('boardN').textContent=T[2]+` ${B.players} players. Bots are simulated players. Everyone plays the same days and starts each season with $10,000.`}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=async()=>{by=b.dataset.b;try{B=await api('leaderboard?by='+by);board()}catch(x){$('err').textContent=x.message}});
+// ---- Blitz: the same screen, fed from a private run
+async function showBlitz(){[me,D,H]=[Z.me,Z.day,Z.history];lastRun=Z.run;const fresh=D.last&&D.last.day!==seen;seen=D.last?D.last.day:0;
+  $('gate').hidden=true;$('app').hidden=false;$('lobby').hidden=true;$('play').hidden=false;$('boardBox').hidden=$('acct').hidden=true;$('out').hidden=true;$('app').classList.add('blitz');draw();$('who').textContent=`Blitz, ${D.length} hidden days`;$('modes').hidden=!user;if(!fresh)$('result').hidden=true;if(D.last)result(fresh&&!Z.done);$('end').hidden=!Z.done;$('play').classList.toggle('done',Z.done);if(Z.done)finish();else clock()}
+let user=null;
+async function start(b){if(busy)return;busy=true;$('lobbyErr').textContent=$('authErr').textContent='';try{Z=await api('blitz',b);blitzing=true;sel=null;f=F0;L=1;seen=0;shown=null;await showBlitz();scrollTo(0,0)}catch(x){($('gate').hidden?$('lobbyErr'):$('authErr')).textContent=x.message}busy=false;if(Z)controls()}
+$('try').onclick=()=>start(REF?{code:REF}:{days:5});$('b20').onclick=()=>start({days:20});$('b5').onclick=()=>start({days:5});$('bPack').onclick=()=>start({pack:true});
+function stopClock(){clearInterval(tick);tick=0;$('clock').textContent=''}
+function clock(){stopClock();left=+$('pace').value;if(!left)return;$('clock').textContent=left+' s';tick=setInterval(()=>{if($('sure').open||busy)return;left--;$('clock').textContent=left+' s';if(left<=0){stopClock();cash()}},1000)}
+const when=d=>new Date(d.replace(/(....)(..)(..)/,'$1-$2-$3')+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+function finish(){stopClock();const v=Z.reveal,R=H.round,g=a=>sg(100*(a.at(-1)/a[0]-1),2,'%'),e=$('end'),d=100*(R.me.at(-1)-R.spy.at(-1))/R.me[0];
+  e.innerHTML=`<p class="note">It was</p><h2>${v.title}</h2><p class="note">${when(v.from)} to ${when(v.to)}</p><p>${v.story}</p><p class="won ${cls(d)}">${sg(d,2,'%')} vs the market</p><p>You ${g(R.me)}, the market ${g(R.spy)}.</p><p id="rival"></p>
+  <button id="dareB" type="button" class="wide">Challenge a friend to the same days</button><button id="again" type="button" class="alt wide">${user?'Play another':'Play another 5'}</button>${user?'':'<button id="keep" type="button" class="alt wide">Save my result, free</button>'}<p id="copied" class="note" aria-live="polite"></p>`;
+  if(v.rival)$('rival').textContent=`${v.rival.name} made ${sg(100*v.rival.result,2,'%')} on these days.`;
+  $('dareB').onclick=async()=>{api('blitz/shared',{run:Z.run}).catch(()=>{});const t=card()+'\nSame hidden days: '+location.origin+'/?c='+v.code;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it to a friend.'}catch(x){$('copied').textContent=location.origin+'/?c='+v.code}};
+  $('again').onclick=()=>user?lobby():start({days:5});if(!user)$('keep').onclick=()=>{signup=true;const r=lastRun;me=null;gate();lastRun=r;$('name').focus()};e.focus({preventScroll:true});scrollTo(0,0)}
+async function lobby(){stopClock();blitzing=true;Z=null;$('lobby').hidden=false;$('play').hidden=$('end').hidden=true;$('app').classList.add('blitz','lob');modes();const n=user.referrals;$('bPack').disabled=n<2;$('packN').textContent=n<2?`The 2008 pack opens when two friends join from your challenge links. So far: ${n}.`:'The 2008 pack is open. Thank you for bringing friends.';
+  try{const m=await api('blitz/mine');$('mineBox').hidden=!m.length;$('mine').innerHTML=m.map(r=>`<tr><td>${r.title}, ${r.days} days</td><td>${sg(r.end/START*100-100,1,'%')}</td><td>${sg(r.spy/START*100-100,1,'%')}</td></tr>`).join('')}catch(x){$('lobbyErr').textContent=x.message}}
+function modes(){$('app').classList.toggle('lob',!$('lobby').hidden);$('mSeason').setAttribute('aria-pressed',!blitzing);$('mBlitz').setAttribute('aria-pressed',blitzing)}
+$('mBlitz').onclick=()=>lobby();
+$('mSeason').onclick=()=>{stopClock();blitzing=false;Z=null;sel=null;f=F0;L=1;first=true;shown=null;act(async()=>{})};
+function season(){$('lobby').hidden=$('end').hidden=true;$('play').hidden=false;$('play').classList.remove('done');$('boardBox').hidden=$('acct').hidden=$('out').hidden=false;$('app').classList.remove('blitz','lob');$('result').hidden=true;user=me;modes()}
+function shareRound(){return H.round.days.some(d=>d.pool)?H.round:null}
+const good=d=>d.pool==='nocall'?d.after>=d.before:right(d);
+const SQ={green:'\u{1F7E9}',red:'\u{1F7E5}',vol:'\u{1F7E6}',nocall:'\u{1F7EA}'};
+// no dollar amounts, so nobody has to share a balance
+function card(){const R=H.round,c=R.days.filter(d=>d.pool&&d.pool!=='nocall'),v=100*(R.me.at(-1)-R.spy.at(-1))/R.me[0],w=a=>a.join('').match(/(?:.){1,10}/gu);
+  const p=w(R.days.map(d=>SQ[d.pool]||'\u2B1C')),q=w(R.days.map(d=>!d.pool?'\u25AB\uFE0F'[0]:good(d)?'\u2714':'\u2716'));
+  return`Red or Green, ${R.days.length} of ${D.length} days\n${p.map((x,i)=>x+'\n'+q[i]).join('\n')}\n${c.filter(good).length} of ${c.length} calls right\n${sg(v,2,'%')} vs the market\nPretend money`}
+$('share').onclick=async()=>{const t=card();
+  try{await navigator.clipboard.writeText(t);$('shared').textContent='Copied.'}catch(e){$('shared').textContent='Your browser blocked copying.'}setTimeout(()=>$('shared').textContent='',3000)};
+function chart(){
+  const R=H.round,A=[R.me,R.spy],e=R.me.length-1;if(e<1){$('chart').innerHTML='<p class="note">Your chart starts after your first result this round.</p>';return}
+  const W=Math.max(260,Math.min(480,$('chart').clientWidth||460)),Ht=160,l=6,r=66,t=12,b=18,all=A.flat(),lo=Math.min(...all),hi=Math.max(...all),pad=Math.max((hi-lo)*.1,500),X=i=>l+(W-l-r)*i/D.length,Y=v=>t+(Ht-t-b)*(1-(v-lo+pad)/(hi-lo+2*pad)),C=['you','spy'],N=['You','Market'],J=A.length;
+  let ly=C.map((c,j)=>[j,Y(A[j][e])]).sort((p,q)=>p[1]-q[1]);for(let k=1;k<J;k++)if(ly[k][1]-ly[k-1][1]<14)ly[k][1]=ly[k-1][1]+14;const ov=Math.max(0,ly[J-1][1]-(Ht-b));ly.forEach(q=>q[1]-=ov);
+  $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="This round: ${N.map((n,j)=>n+' '+usd(A[j][e])).join(', ')}."><line x1="${l}" x2="${W-r}" y1="${Y(A[0][0])}" y2="${Y(A[0][0])}" stroke="var(--line)"/>${[2,1,0].slice(3-J).map(j=>`<polyline fill="none" stroke="var(--${C[j]})" stroke-width="2" stroke-linejoin="round" points="${A[j].map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="${X(e)}" cy="${Y(A[j][e])}" r="4" fill="var(--${C[j]})" stroke="var(--card)" stroke-width="2"/>`).join('')}${ly.map(([j,v])=>`<text x="${X(e)+9}" y="${v+4}" font-size="12" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${N[j]}</text>`).join('')}</svg>`}
+$('pools').outerHTML=K.map(k=>`<label class="pool ${k}"><strong>${NAME[k]}</strong><small class="buys" id="d_${k}">${BUYS[k]}</small><span class="p" id="p_${k}"></span><small class="buys" id="h_${k}">${CH[k]}</small><div class="tank"><div class="water" id="w_${k}"></div><span class="chip" id="c_${k}" aria-hidden="true">You</span></div><small><b id="m_${k}"></b><br><span id="n_${k}"></span></small><small class="hist">${k==='red'?'<b class="nohm">Higher risk</b>':''}<span id="s_${k}"></span></small><input type="radio" name="pool" value="${k}"></label>`).join('');
+document.querySelectorAll('.pool input').forEach(e=>{e.onchange=()=>{sel=e.value;controls()};e.onclick=()=>$('app').classList.add('touched')});
+document.querySelectorAll('#quick button').forEach(q=>q.onclick=()=>{f=q.dataset.f/100;setF=true;controls()});$('all').onclick=()=>{showAll=true;level()};
+$('stake').oninput=e=>{f=e.target.value/100;setF=true;controls()};$('lev').oninput=e=>{L=+e.target.value;setL=true;controls()};['change','click'].forEach(t=>{$('stake').addEventListener(t,()=>{setF=true;controls()});$('lev').addEventListener(t,()=>{setL=true;controls()})});
+async function poll(){if(!me||busy||blitzing||document.hidden)return;try{const n=await api('day');if(!me||busy||blitzing)return;if((n.last?n.last.day:0)!==seen||n.day!==D.day)return await refresh();D=n;controls();$('err').textContent=''}catch(x){if(me)$('err').textContent=x.message}}
+setInterval(poll,45000);document.addEventListener('visibilitychange',poll);
+(async()=>{try{const g=await api('config');invites=!!g.invites;if(g.home)homeGame()}catch(e){}try{me=await api('me');await refresh()}catch(e){me=null;gate();if(/Cannot reach/.test(e.message))$('authErr').textContent=e.message}})();
+</script>
+</body>
+</html>

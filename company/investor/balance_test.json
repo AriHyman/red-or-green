@@ -1,0 +1,106 @@
+{
+ "random": {
+  "10": {
+   "typical": 1111,
+   "lose": 17,
+   "bad_1_in_20": 847,
+   "typical_fall": -10.4
+  },
+  "20": {
+   "typical": 1083,
+   "lose": 21,
+   "bad_1_in_20": 859,
+   "typical_fall": -10.4
+  },
+  "30": {
+   "typical": 1055,
+   "lose": 30,
+   "bad_1_in_20": 853,
+   "typical_fall": -10.7
+  },
+  "50": {
+   "typical": 1003,
+   "lose": 49,
+   "bad_1_in_20": 780,
+   "typical_fall": -14.0
+  },
+  "100": {
+   "typical": 874,
+   "lose": 70,
+   "bad_1_in_20": 539,
+   "typical_fall": -28.4
+  }
+ },
+ "right 55%": {
+  "10": {
+   "typical": 1137,
+   "lose": 13,
+   "bad_1_in_20": 871,
+   "typical_fall": -9.5
+  },
+  "20": {
+   "typical": 1132,
+   "lose": 11,
+   "bad_1_in_20": 904,
+   "typical_fall": -8.8
+  },
+  "30": {
+   "typical": 1130,
+   "lose": 12,
+   "bad_1_in_20": 917,
+   "typical_fall": -8.7
+  },
+  "50": {
+   "typical": 1124,
+   "lose": 21,
+   "bad_1_in_20": 865,
+   "typical_fall": -11.3
+  },
+  "100": {
+   "typical": 1084,
+   "lose": 39,
+   "bad_1_in_20": 650,
+   "typical_fall": -24.0
+  }
+ },
+ "right 50%": {
+  "10": {
+   "typical": 1108,
+   "lose": 18,
+   "bad_1_in_20": 828,
+   "typical_fall": -10.0
+  },
+  "20": {
+   "typical": 1074,
+   "lose": 23,
+   "bad_1_in_20": 819,
+   "typical_fall": -9.8
+  },
+  "30": {
+   "typical": 1042,
+   "lose": 34,
+   "bad_1_in_20": 794,
+   "typical_fall": -10.4
+  },
+  "50": {
+   "typical": 980,
+   "lose": 56,
+   "bad_1_in_20": 703,
+   "typical_fall": -15.1
+  },
+  "100": {
+   "typical": 822,
+   "lose": 75,
+   "bad_1_in_20": 443,
+   "typical_fall": -32.8
+  }
+ },
+ "we keep, slice 20": {
+  "player_pays": 17.94,
+  "keep": 11.93
+ },
+ "we keep, slice 100": {
+  "player_pays": 47.37,
+  "keep": 31.5
+ }
+}
