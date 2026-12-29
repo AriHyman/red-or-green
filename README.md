@@ -34,3 +34,6 @@ Run the tests with `python -m pytest app/tests`.
 - **Not ready for the public internet.** It has been run on one computer only and has had no outside security review.
 - **Real money would change everything.** It would bring in gambling, securities and broker rules. Talk to a lawyer first.
 - Much of the code and text was written with an AI tool.
+
+## License
+MIT. See [LICENSE](LICENSE).
